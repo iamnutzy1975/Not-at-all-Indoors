@@ -5,6 +5,7 @@ module.exports = function (eleventyConfig) {
   // Static files copied as-is to _site
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy({ "src/_redirects": "_redirects" });
+  eleventyConfig.addPassthroughCopy({ "src/_headers": "_headers" });
 
   // ---- Filters -------------------------------------------------------------
   eleventyConfig.addFilter("readableDate", (date) =>

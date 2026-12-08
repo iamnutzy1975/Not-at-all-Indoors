@@ -1,0 +1,16 @@
+---
+layout: layouts/page.njk
+title: Fishing Trip FAQ
+eyebrow: Good to know
+heading: Questions anglers ask
+lead: Prices, seasons, licences, kids, weather and what to bring, for trips in Nipigon, Edmonton and Invermere.
+description: "Answers about guided fishing trips with Not At All Indoors: prices, what's included, seasons, fishing licences, kids, weather, deposits and how to book."
+---
+<div class="faq">
+{%- for f in faqs %}
+  <section class="faq-item" id="{{ f.id }}">
+    <h2>{{ f.q }}</h2>
+    {{ f.a | safe }}
+  </section>
+{%- endfor %}
+</div>

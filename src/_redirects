@@ -14,9 +14,8 @@
 /captain-gord-nuttall-of-ontario-ca   /about/   301
 /profile/gord-nuttall                 /about/   301
 /contact-us                           /book/    301
-/faq                                  /trips/   301
-/fishing-tours-faqs                   /trips/   301
-/article/ontario-fishing-license-information  /trips/  301
+/fishing-tours-faqs                   /faq/     301
+/article/ontario-fishing-license-information  /faq/#licence  301
 /rates                                /trips/   301
 /ontario-ca-fishing-tours-charter-rates  /trips/  301
 /ontario-ca-fishing-tours-charter-rates/2hr-sunset-cruise-nipigon-on-not-at-all-indoors  /trips/#sunset-cruise  301
@@ -40,6 +39,14 @@
 /ontario-ca-fishing-tours-reports/lake-superior-mystical-massive-lake-trout-july-28-2026  /reports/2026-07-26-mystical-massive-lake-trout/  301
 /ontario-ca-fishing-tours-reports/lake-superior-tank-grant-nm-sight-seeing-first-fishing-just-to-see-what-was-happening-this-late-in-the-season-when-the-water-is-warmer-september-01-2026  /reports/2026-08-09-sightseeing-first/  301
 /ontario-ca-fishing-tours-reports/*  /reports/  301
+/Ontario-CA-fishing-tours-reports     /reports/  301
+/Ontario-CA-fishing-tours-reports/*   /reports/  301
+/article/things-to-do-in-nipigon-ontario-ca  /nipigon/  301
+/article                              /reports/  301
+/article/*                            /reports/  301
+/profile/*                            /about/    301
+/sitemap/*                            /sitemap.xml  301
+/undefined/*                          /gallery/  301
 /sitemap                              /sitemap.xml  301
 /privacy-policy                       /         301
 /terms-of-service                     /         301

@@ -3,6 +3,11 @@
    Dark "deep water" theme, forest green + trophy gold accents.
    ========================================================================== */
 
+/* Self-hosted variable fonts (latin subset), no third-party requests */
+@font-face { font-family: "Oswald"; font-style: normal; font-weight: 500 700; font-display: swap; src: url("/assets/fonts/oswald-latin.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/assets/fonts/source-sans-3-latin.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: italic; font-weight: 400; font-display: swap; src: url("/assets/fonts/source-sans-3-italic-latin.woff2") format("woff2"); }
+
 :root {
   --bg: #121619;
   --bg-alt: #171d21;
@@ -678,3 +683,9 @@ a.slot-btn:hover { color: var(--text); background: color-mix(in srgb, var(--loc,
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- FAQ ---------- */
+.faq-item { padding: 1.5rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--header-h) + 1rem); }
+.faq-item:last-child { border-bottom: 0; }
+.faq-item h2 { font-size: 1.35rem; margin-bottom: 0.6rem; }
+.faq-item p:last-child, .faq-item ul:last-child { margin-bottom: 0; }

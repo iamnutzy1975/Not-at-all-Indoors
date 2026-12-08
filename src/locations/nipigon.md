@@ -1,12 +1,15 @@
 ---
 location: nipigon
 permalink: /nipigon/
-title: Nipigon Fishing Charters & Boat Tours
+title: Nipigon & Thunder Bay Area Fishing Charters
 heading: "Nipigon: Lake Superior's North Shore"
-description: "Guided fishing and boat tours in Nipigon, Ontario: trophy Brook Trout, Lake Trout, Salmon, Rainbow Trout, Smallmouth Bass, Walleye and Pike on Lake Superior and the Nipigon River."
+description: "Lake Superior fishing charters and boat tours in Nipigon, about 1 hr 15 min east of Thunder Bay: trophy Brook Trout, Lake Trout, Salmon, Rainbow Trout, Smallmouth Bass, Walleye and Pike on Lake Superior and the Nipigon River."
 heroPhoto: nipigon-lake-calm-waters-cliffs-2554
+preloadImage: /assets/photos/nipigon-lake-calm-waters-cliffs-2554.webp
 ---
 ## World-class water
+
+Private Lake Superior fishing charters and boat tours out of the Nipigon Marina, about an hour and fifteen minutes east of Thunder Bay on the Trans-Canada Highway. Thunder Bay visitors can drive out for a morning, afternoon or evening trip.
 
 The Nipigon River, Lake Nipigon and Nipigon Bay on Lake Superior are some of the most respected fisheries in Canada. The river produced the **14.5 lb world-record Brook Trout**, and the cold, clean water holds giant Coasters, plentiful Lake Trout, seasonal Chinook Salmon, Rainbow Trout, and aggressive Pike and Walleye in sheltered spots like **Black Bay**.
 

@@ -18,7 +18,23 @@
     "guests": 5
   },
   "social": [
-    { "name": "Instagram", "url": "https://www.instagram.com/gord_not_at_all_indoors", "handle": "@gord_not_at_all_indoors" },
-    { "name": "YouTube", "url": "https://www.youtube.com/@not-at-all-indoors", "handle": "@not-at-all-indoors" }
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/gord_not_at_all_indoors",
+      "handle": "@gord_not_at_all_indoors"
+    },
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/@not-at-all-indoors",
+      "handle": "@not-at-all-indoors"
+    }
+  ],
+  "profiles": [
+    "https://www.instagram.com/gord_not_at_all_indoors",
+    "https://www.youtube.com/@not-at-all-indoors",
+    "https://www.youtube.com/c/gordnuttall",
+    "https://www.outdoorcanada.ca/author/gordnuttall/",
+    "https://fishingbooker.com/profile/view/947322",
+    "https://superiorcountry.ca/partner/not-at-all-indoors/"
   ]
 }

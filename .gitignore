@@ -3,3 +3,6 @@ _site/
 .DS_Store
 .env
 .claude/
+
+# Private business plans (SEO, marketing), not for the public repo
+docs/

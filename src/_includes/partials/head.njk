@@ -7,6 +7,9 @@
 <title>{{ pageTitle }}</title>
 <meta name="description" content="{{ pageDescription }}">
 <link rel="canonical" href="{{ canonical }}">
+{%- if page.url == "/404.html" %}
+<meta name="robots" content="noindex">
+{%- endif %}
 <meta name="theme-color" content="#121619">
 
 <meta property="og:type" content="{{ 'article' if ogType == 'article' else 'website' }}">
@@ -19,41 +22,13 @@
 
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="preload" href="/assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
+{%- if preloadImage %}
+<link rel="preload" href="{{ preloadImage }}" as="image" fetchpriority="high">
+{%- endif %}
 <link rel="stylesheet" href="/assets/css/site.css">
 <style>:root{ {%- for l in locations %}--loc-{{ l.id }}:{{ l.color }};{% endfor -%} }</style>
 <script>document.documentElement.classList.replace("no-js", "js");</script>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "additionalType": "https://schema.org/SportsActivityLocation",
-  "name": {{ site.name | dump | safe }},
-  "description": {{ site.description | dump | safe }},
-  "url": {{ site.url | dump | safe }},
-  "image": {{ site.ogImage | absoluteUrl(site.url) | dump | safe }},
-  "telephone": {{ site.phone | telHref | dump | safe }},
-  "email": {{ site.email | dump | safe }},
-  "founder": { "@type": "Person", "name": {{ site.guide | dump | safe }} },
-  "priceRange": "$$",
-  "areaServed": [
-    {%- for l in locations %}
-    { "@type": "Place", "name": {{ (l.name + ", " + l.region) | dump | safe }}, "geo": { "@type": "GeoCoordinates", "latitude": {{ l.lat }}, "longitude": {{ l.lng }} } }{% if not loop.last %},{% endif %}
-    {%- endfor %}
-  ],
-  "makesOffer": {
-    "@type": "Offer",
-    "name": "Private guided fishing charter",
-    "priceSpecification": {
-      "@type": "UnitPriceSpecification",
-      "price": {{ booking.hourlyRate }},
-      "priceCurrency": {{ booking.currency | dump | safe }},
-      "unitText": "hour, 4-hour minimum, first guest"
-    }
-  },
-  "sameAs": [{% for s in site.social %}{{ s.url | dump | safe }}{% if not loop.last %}, {% endif %}{% endfor %}]
-}
-</script>
+{% include "partials/schema.njk" %}

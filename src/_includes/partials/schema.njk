@@ -1,0 +1,141 @@
+{#- Structured data for search engines and AI answer engines (one @graph per page) -#}
+{%- set base = site.url -%}
+{%- set pageUrl = page.url | absoluteUrl(base) -%}
+{%- set isLocationPage = location and page.url == "/" + location + "/" -%}
+{%- set loc = locations | byId(location) if location else null -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": {{ (base + "/#website") | dump | safe }},
+      "url": {{ (base + "/") | dump | safe }},
+      "name": {{ site.name | dump | safe }},
+      "inLanguage": "en-CA",
+      "publisher": { "@id": {{ (base + "/#business") | dump | safe }} }
+    },
+    {
+      "@type": "Person",
+      "@id": {{ (base + "/#gord") | dump | safe }},
+      "name": {{ site.guide | dump | safe }},
+      "jobTitle": "Fishing guide and boat captain",
+      "url": {{ ("/about/" | absoluteUrl(base)) | dump | safe }},
+      "worksFor": { "@id": {{ (base + "/#business") | dump | safe }} },
+      "sameAs": {{ site.profiles | dump | safe }}
+    },
+    {
+      "@type": "LocalBusiness",
+      "additionalType": "https://schema.org/TouristAttraction",
+      "@id": {{ (base + "/#business") | dump | safe }},
+      "name": {{ site.name | dump | safe }},
+      "description": {{ site.description | dump | safe }},
+      "url": {{ (base + "/") | dump | safe }},
+      "logo": {{ ("/assets/favicon.svg" | absoluteUrl(base)) | dump | safe }},
+      "image": {{ (site.ogImage | absoluteUrl(base)) | dump | safe }},
+      "telephone": {{ site.phone | telHref | dump | safe }},
+      "email": {{ site.email | dump | safe }},
+      "priceRange": "$$",
+      "currenciesAccepted": {{ booking.currency | dump | safe }},
+      "founder": { "@id": {{ (base + "/#gord") | dump | safe }} },
+      "areaServed": [
+        {%- for l in locations %}
+        { "@type": "Place", "name": {{ (l.name + ", " + l.region + ", Canada") | dump | safe }}, "geo": { "@type": "GeoCoordinates", "latitude": {{ l.lat }}, "longitude": {{ l.lng }} } }{% if not loop.last %},{% endif %}
+        {%- endfor %}
+      ],
+      "department": [
+        {%- for l in locations %}{ "@id": {{ (("/" + l.id + "/") | absoluteUrl(base) + "#business") | dump | safe }} }{% if not loop.last %}, {% endif %}{% endfor %}
+      ],
+      "sameAs": {{ site.profiles | dump | safe }}
+    },
+    {%- for l in locations %}
+    {%- set locUrl = ("/" + l.id + "/") | absoluteUrl(base) %}
+    {
+      "@type": "LocalBusiness",
+      "additionalType": "https://schema.org/SportsActivityLocation",
+      "@id": {{ (locUrl + "#business") | dump | safe }},
+      "name": {{ (site.name + " – " + l.name + " Fishing Charters") | dump | safe }},
+      "description": {{ (l.tagline + ". Private guided charters with Captain " + site.guide + ".") | dump | safe }},
+      "url": {{ locUrl | dump | safe }},
+      "image": {{ (site.ogImage | absoluteUrl(base)) | dump | safe }},
+      "telephone": {{ site.phone | telHref | dump | safe }},
+      "priceRange": "$$",
+      "parentOrganization": { "@id": {{ (base + "/#business") | dump | safe }} },
+      "geo": { "@type": "GeoCoordinates", "latitude": {{ l.lat }}, "longitude": {{ l.lng }} },
+      "address": { "@type": "PostalAddress", "addressLocality": {{ l.name | dump | safe }}, "addressRegion": {{ l.regionCode | dump | safe }}, "addressCountry": "CA" },
+      "areaServed": [{% for w in l.waters %}{ "@type": "Place", "name": {{ w | dump | safe }} }{% if not loop.last %}, {% endif %}{% endfor %}],
+      "makesOffer": [
+        {%- for t in trips | whereIncludes("locations", l.id) %}
+        {
+          "@type": "Offer",
+          "name": {{ (t.name + " – " + l.name) | dump | safe }},
+          "description": {{ t.summary | dump | safe }},
+          "url": {{ ("/book/?location=" + l.id + "&trip=" + t.id) | absoluteUrl(base) | dump | safe }},
+          "priceCurrency": {{ booking.currency | dump | safe }},
+          "price": {{ booking.hourlyRate * booking.minimumHours }},
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": {{ booking.hourlyRate }}, "priceCurrency": {{ booking.currency | dump | safe }}, "unitText": "per hour, first guest, 4-hour minimum; +$100 per extra guest" },
+          "availabilityStarts": {{ (schedule.year + "-" + l.season.start) | dump | safe }},
+          "availabilityEnds": {{ (schedule.year + "-" + l.season.end) | dump | safe }}
+        }{% if not loop.last %},{% endif %}
+        {%- endfor %}
+      ]
+    },
+    {%- endfor %}
+    {%- if ogType == "article" and loc %}
+    {
+      "@type": "BlogPosting",
+      "@id": {{ (pageUrl + "#article") | dump | safe }},
+      "headline": {{ (heading or title) | dump | safe }},
+      "description": {{ (summary or pageDescription) | dump | safe }},
+      "datePublished": {{ page.date | isoDate | dump | safe }},
+      "author": { "@id": {{ (base + "/#gord") | dump | safe }} },
+      "publisher": { "@id": {{ (base + "/#business") | dump | safe }} },
+      {%- if photos and photos.length %}
+      "image": {{ (("/assets/photos/" + photos[0].file + ".webp") | absoluteUrl(base)) | dump | safe }},
+      {%- endif %}
+      "about": { "@id": {{ (("/" + loc.id + "/") | absoluteUrl(base) + "#business") | dump | safe }} },
+      "mainEntityOfPage": {{ pageUrl | dump | safe }}
+    },
+    {%- endif %}
+    {%- if faqs %}
+    {
+      "@type": "FAQPage",
+      "@id": {{ (pageUrl + "#faq") | dump | safe }},
+      "mainEntity": [
+        {%- for f in faqs %}
+        { "@type": "Question", "name": {{ f.q | dump | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | striptags | dump | safe }} } }{% if not loop.last %},{% endif %}
+        {%- endfor %}
+      ]
+    },
+    {%- endif %}
+    {
+      "@type": "WebPage",
+      "@id": {{ (pageUrl + "#webpage") | dump | safe }},
+      "url": {{ pageUrl | dump | safe }},
+      "name": {{ pageTitle | dump | safe }},
+      "description": {{ pageDescription | dump | safe }},
+      "isPartOf": { "@id": {{ (base + "/#website") | dump | safe }} },
+      {%- if isLocationPage %}
+      "about": { "@id": {{ (pageUrl + "#business") | dump | safe }} },
+      {%- endif %}
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ (base + "/") | dump | safe }} }
+          {%- if page.url != "/" %}
+          {%- if loc and not isLocationPage and ogType != "article" %},
+          { "@type": "ListItem", "position": 2, "name": {{ loc.name | dump | safe }}, "item": {{ (("/" + loc.id + "/") | absoluteUrl(base)) | dump | safe }} },
+          { "@type": "ListItem", "position": 3, "name": {{ (name or title) | dump | safe }}, "item": {{ pageUrl | dump | safe }} }
+          {%- elif ogType == "article" %},
+          { "@type": "ListItem", "position": 2, "name": "Fishing reports", "item": {{ ("/reports/" | absoluteUrl(base)) | dump | safe }} },
+          { "@type": "ListItem", "position": 3, "name": {{ (heading or title) | dump | safe }}, "item": {{ pageUrl | dump | safe }} }
+          {%- else %},
+          { "@type": "ListItem", "position": 2, "name": {{ (title or heading) | dump | safe }}, "item": {{ pageUrl | dump | safe }} }
+          {%- endif %}
+          {%- endif %}
+        ]
+      }
+    }
+  ]
+}
+</script>
