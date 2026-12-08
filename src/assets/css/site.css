@@ -689,3 +689,12 @@ a.slot-btn:hover { color: var(--text); background: color-mix(in srgb, var(--loc,
 .faq-item:last-child { border-bottom: 0; }
 .faq-item h2 { font-size: 1.35rem; margin-bottom: 0.6rem; }
 .faq-item p:last-child, .faq-item ul:last-child { margin-bottom: 0; }
+
+/* ---------- Booking form: gift, spam trap, errors ---------- */
+.booking-form .check { display: flex; align-items: center; gap: 0.55rem; min-height: 44px; color: var(--text); font-size: 0.95rem; cursor: pointer; }
+.booking-form .check input { width: 18px; height: 18px; min-height: 0; accent-color: var(--gold); }
+.gift-choice { display: grid; gap: 0.6rem; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.booking-form { position: relative; }
+.form-error { margin: 0; padding: 0.9rem 1rem; border-radius: var(--radius-sm); background: rgba(224, 122, 95, 0.15); border: 1px solid var(--danger); }
+.booking-form button[disabled] { opacity: 0.6; cursor: progress; }

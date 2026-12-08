@@ -2,13 +2,13 @@
 title: Book a Trip
 eyebrow: Book
 heading: Request your trip
-lead: Choose a location, trip, date and time slot. Your request opens in your email app; I'll confirm personally and send deposit details.
+lead: Choose a location, trip, date and time slot. Your request comes straight to me; I'll confirm personally within a day and send deposit details.
 description: "Request a guided fishing trip or cruise with Captain Gord Nuttall in Edmonton, Nipigon or Invermere. $100/hr for one angler, 4-hour minimum, $100 per extra guest."
 wide: true
 hideCta: true
 ---
 <div class="book-layout">
-  <form id="booking-form" class="booking-form" data-to="{{ site.email }}" novalidate>
+  <form id="booking-form" class="booking-form" data-to="{{ site.email }}" action="/api/book" method="post" novalidate>
     <p class="avail-status" role="status"></p>
 
     <fieldset class="loc-choice">
@@ -76,11 +76,30 @@ hideCta: true
         <option>Fly angler</option>
       </select>
     </label>
+    <div class="form-row">
+      <label>How did you hear about us? <small>(optional)</small>
+        <select name="source">
+          <option value="">Choose…</option>
+          {%- for s in ["Google search", "Google Maps", "Instagram", "Facebook", "TikTok", "YouTube", "Friend or family", "Returning guest", "FishingBooker or Guidesly", "Tourism site or article", "Other"] %}
+          <option>{{ s }}</option>
+          {%- endfor %}
+        </select>
+      </label>
+    </div>
+    <fieldset class="gift-choice">
+      <label class="check"><input type="checkbox" name="gift" value="yes"> This trip is a gift</label>
+      <label class="gift-for" hidden>Who is it for? <small>(optional)</small>
+        <input name="giftFor" type="text" autocomplete="off" placeholder="e.g. my dad, for Father's Day">
+      </label>
+    </fieldset>
     <label>Anything else? <small>(optional)</small>
       <textarea name="message" rows="4" placeholder="Target species, kids' ages, flexible dates, questions…"></textarea>
     </label>
 
+    <div class="hp" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+
     <button type="submit" class="btn btn-gold">Send request</button>
+    <p class="form-error" role="alert" hidden></p>
     <p class="form-sent" hidden>Your email app should open with the request ready to send. If it didn't, email <a href="mailto:{{ site.email }}">{{ site.email }}</a> or call {{ site.phone }}.</p>
   </form>
 

@@ -8,14 +8,22 @@
 //   "unknown" - Google Calendar is configured but couldn't be read
 //
 // Season dates and slot times come from the site's data files. Busy times
-// come from Google Calendar's free/busy API, so event titles and details
-// never leave Google.
+// come from Google Calendar: any event on the calendar blocks the slots it
+// overlaps; empty time is open. Event titles never reach the browser.
 //
 // Cloudflare Pages environment variables (Settings > Variables and Secrets):
+//   GOOGLE_CALENDAR_IDS           comma-separated calendar IDs to check
+//
+// Simple mode (just GOOGLE_CALENDAR_IDS): each calendar is shared publicly as
+// "See only free/busy (hide details)" and read from its public iCal feed,
+// which then contains only start/end times. Use one event per booking; repeating
+// events aren't expanded. Events marked "Free" (transparent) are ignored.
+//
+// API mode (also set these two): reads private calendars via the free/busy API.
 //   GOOGLE_SERVICE_ACCOUNT_EMAIL  service account email
 //   GOOGLE_PRIVATE_KEY            its private key (secret), PEM text
-//   GOOGLE_CALENDAR_IDS           comma-separated calendar IDs to check
-// Without them, every in-season slot shows as open (live: false).
+//
+// Without GOOGLE_CALENDAR_IDS, every in-season slot shows as open (live: false).
 
 import locations from "../../src/_data/locations.json";
 import booking from "../../src/_data/booking.json";
@@ -68,10 +76,12 @@ export async function onRequestGet(context) {
   let live = false;
   let busy = [];
   let error = null;
-  const configured = env.GOOGLE_SERVICE_ACCOUNT_EMAIL && env.GOOGLE_PRIVATE_KEY && env.GOOGLE_CALENDAR_IDS;
+  const useApi = !!(env.GOOGLE_SERVICE_ACCOUNT_EMAIL && env.GOOGLE_PRIVATE_KEY);
+  const configured = !!env.GOOGLE_CALENDAR_IDS;
   if (configured && slots.length) {
     try {
-      busy = await fetchBusy(env, slots[0].start, slots[slots.length - 1].end);
+      const timeMin = slots[0].start, timeMax = slots[slots.length - 1].end;
+      busy = useApi ? await fetchBusy(env, timeMin, timeMax) : await fetchIcsBusy(env, timeMin, timeMax);
       live = true;
     } catch (e) {
       error = "Live calendar unavailable";
@@ -130,6 +140,69 @@ async function fetchBusy(env, timeMin, timeMax) {
     for (const b of cal.busy || []) busy.push({ start: new Date(b.start), end: new Date(b.end) });
   }
   return busy;
+}
+
+// Public iCal feed of a calendar shared as free/busy only.
+async function fetchIcsBusy(env, timeMin, timeMax) {
+  const ids = env.GOOGLE_CALENDAR_IDS.split(",").map((s) => s.trim()).filter(Boolean);
+  const busy = [];
+  for (const id of ids) {
+    const res = await fetch(`https://calendar.google.com/calendar/ical/${encodeURIComponent(id)}/public/basic.ics`, {
+      cf: { cacheTtl: 120 },
+    });
+    if (!res.ok) throw new Error(`ical ${res.status} (is the calendar shared publicly as free/busy?)`);
+    for (const b of parseIcs(await res.text())) {
+      if (b.end > timeMin && b.start < timeMax) busy.push(b);
+    }
+  }
+  return busy;
+}
+
+export function parseIcs(text) {
+  // Unfold continuation lines, then walk VEVENT blocks.
+  const lines = text.replace(/\r?\n[ \t]/g, "").split(/\r?\n/);
+  const out = [];
+  let ev = null;
+  for (const line of lines) {
+    if (line === "BEGIN:VEVENT") { ev = {}; continue; }
+    if (line === "END:VEVENT") {
+      if (ev && ev.start && !ev.free && !ev.cancelled) {
+        let end = ev.end;
+        if (!end) end = ev.allDay ? new Date(ev.start.getTime() + DAY_MS) : ev.start;
+        out.push({ start: ev.start, end });
+      }
+      ev = null;
+      continue;
+    }
+    if (!ev) continue;
+    const i = line.indexOf(":");
+    if (i < 0) continue;
+    const [name, ...params] = line.slice(0, i).split(";");
+    const value = line.slice(i + 1).trim();
+    if (name === "DTSTART" || name === "DTEND") {
+      const p = Object.fromEntries(params.map((x) => x.split("=")));
+      const d = icsDate(value, p.TZID, p.VALUE === "DATE");
+      if (name === "DTSTART") { ev.start = d; ev.allDay = p.VALUE === "DATE" || /^\d{8}$/.test(value); }
+      else ev.end = d;
+    } else if (name === "TRANSP" && value === "TRANSPARENT") ev.free = true;
+    else if (name === "STATUS" && value === "CANCELLED") ev.cancelled = true;
+  }
+  return out;
+}
+
+// 20270705T070000Z, 20270705T070000 (with TZID) or 20270705 (all day)
+function icsDate(v, tzid, isDate) {
+  const m = /^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})(Z)?)?$/.exec(v);
+  if (!m) return null;
+  const [, y, mo, d, hh, mi, ss, z] = m;
+  const date = `${y}-${mo}-${d}`;
+  if (isDate || !hh) {
+    // All-day events block the whole local day wherever Gord is; local
+    // midnight in the earliest zone used is close enough for daytime slots.
+    return zonedToUtc(date, "00:00", tzid || "America/Edmonton");
+  }
+  if (z) return new Date(Date.UTC(+y, +mo - 1, +d, +hh, +mi, +ss));
+  return zonedToUtc(date, `${hh}:${mi}`, tzid || "America/Toronto");
 }
 
 async function getAccessToken(env) {

@@ -1,0 +1,13 @@
+# booking-mailer Worker. Created in the Cloudflare dashboard; this file matches it.
+# Deploy code changes with `npx wrangler deploy` from this folder.
+#
+# The TO variable (Gord's inbox) is set in the dashboard, not here, so the
+# address stays out of this public repo. keep_vars stops a deploy from wiping it.
+name = "booking-mailer"
+main = "index.js"
+compatibility_date = "2026-02-11"
+workers_dev = false
+keep_vars = true
+
+[[send_email]]
+name = "SEB"

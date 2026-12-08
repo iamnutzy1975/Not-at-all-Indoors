@@ -101,3 +101,15 @@
   }
   out.hidden = false;
 })();
+
+// Remember ad campaign tags (utm_*) for this visit, so a booking request can
+// say which ad brought the visitor.
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), utm = {}, any = false;
+    ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) {
+      if (q.get(k)) { utm[k] = q.get(k).slice(0, 100); any = true; }
+    });
+    if (any) sessionStorage.setItem("utm", JSON.stringify(utm));
+  } catch (e) { /* storage blocked */ }
+})();

@@ -357,9 +357,44 @@
         f.message.value ? "\n" + f.message.value : null,
       ].filter(function (l) { return l !== null; });
       var subject = "Trip request: " + t.name + ", " + loc.name + ", " + fmt(f.date.value, { month: "short", day: "numeric" }) + " " + slotText.split(" (")[0];
-      window.location.href = "mailto:" + form.dataset.to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
-      form.querySelector(".form-sent").hidden = false;
+      if (f.gift.checked) { lines.unshift("GIFT REQUEST" + (f.giftFor.value ? " for " + f.giftFor.value : "")); subject = "Gift request: " + subject.slice(14); }
+      function openMail() {
+        window.location.href = "mailto:" + form.dataset.to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+        form.querySelector(".form-sent").hidden = false;
+      }
+
+      var payload = {};
+      ["location", "trip", "date", "slot", "guests", "name", "email", "phone", "experience", "message", "source", "giftFor", "website"].forEach(function (k) {
+        if (f[k]) payload[k] = f[k].value;
+      });
+      payload.duration = dur.id;
+      payload.gift = f.gift.checked ? "yes" : "";
+      payload.elapsed = Date.now() - opened;
+      try {
+        var utm = JSON.parse(sessionStorage.getItem("utm") || "{}");
+        Object.keys(utm).forEach(function (k) { payload[k] = utm[k]; });
+      } catch (err) { /* storage blocked */ }
+
+      var btn = form.querySelector("button[type=submit]");
+      var errBox = form.querySelector(".form-error");
+      errBox.hidden = true;
+      btn.disabled = true;
+      fetch(form.action, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json().catch(function () { return { ok: false, fallback: true }; }).then(function (j) { j.status = r.status; return j; }); })
+        .then(function (j) {
+          if (j.ok) { window.location.href = "/book/thanks/?location=" + encodeURIComponent(loc.id) + (f.gift.checked ? "&gift=1" : ""); return; }
+          btn.disabled = false;
+          if (j.fallback) { openMail(); return; }
+          errBox.textContent = j.error || "Something went wrong. Please check the form.";
+          errBox.hidden = false;
+          errBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        })
+        .catch(function () { btn.disabled = false; openMail(); });
     });
+
+    var opened = Date.now();
+    var giftFor = form.querySelector(".gift-for");
+    f.gift.addEventListener("change", function () { giftFor.hidden = !f.gift.checked; });
 
     form.classList.add("is-ready");
   }
