@@ -35,6 +35,24 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("whereEq", (list, key, value) => list.filter((x) => x[key] === value));
   eleventyConfig.addFilter("head", (list, n) => list.slice(0, n));
 
+  // Guides: pages tagged with places (location ids) and species slugs
+  const overlaps = (a = [], b = []) => a.some((x) => b.includes(x));
+  eleventyConfig.addFilter("inPlaces", (items, places = []) => items.filter((x) => places.includes(x.data.location)));
+  eleventyConfig.addFilter("relatedSpecies", (items, places = [], species) =>
+    items.filter((s) => places.includes(s.data.location) && (!species || !species.length || species.includes(s.data.slug)))
+  );
+  eleventyConfig.addFilter("relatedGuides", (guides, url, places = []) => {
+    const others = guides.filter((g) => g.url !== url);
+    const near = others.filter((g) => overlaps(g.data.places, places));
+    const rest = others.filter((g) => !near.includes(g));
+    return [...near, ...rest].slice(0, 3);
+  });
+  // Guides for a location page, or for one species in one location
+  eleventyConfig.addFilter("guidesFor", (guides, place, speciesSlug) =>
+    guides.filter((g) => (g.data.places || []).includes(place) && (!speciesSlug || (g.data.species || []).includes(speciesSlug)))
+  );
+  eleventyConfig.addFilter("whereData", (items, key, value) => items.filter((x) => x.data[key] === value));
+
   // Price for a trip: hourly rate x hours + extra guests
   eleventyConfig.addFilter("tripPrice", (hours, booking, guests = 1) =>
     booking.hourlyRate * Math.max(hours, booking.minimumHours) + booking.extraGuest * (guests - 1)
@@ -43,6 +61,11 @@ module.exports = function (eleventyConfig) {
   // ---- Collections ---------------------------------------------------------
   eleventyConfig.addCollection("species", (api) =>
     api.getFilteredByGlob("src/species/*.md").sort((a, b) => (a.data.order || 99) - (b.data.order || 99))
+  );
+  eleventyConfig.addCollection("guides", (api) =>
+    api
+      .getFilteredByGlob("src/guides/*.md")
+      .sort((a, b) => (a.data.order || 99) - (b.data.order || 99) || a.data.title.localeCompare(b.data.title))
   );
   eleventyConfig.addCollection("reports", (api) =>
     api.getFilteredByGlob("src/reports/*.md").sort((a, b) => b.date - a.date)

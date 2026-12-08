@@ -26,4 +26,4 @@ Most fish run **2–6 pounds**, but don't be surprised by an 8–10 pounder that
 
 We switch between **vertical jigging** when fish are tight to structure, **trolling** when they're scattered, and **casting** when they move up shallow to feed.
 
-> **Alberta regulations:** we fish catch and release unless you hold a valid drawn harvest tag.
+> **Alberta regulations:** walleye are catch and release on most of these lakes. On a few lakes, Alberta residents can buy a limited Special Harvest Licence to keep a walleye. See the [Edmonton walleye and pike guide](/guides/edmonton-walleye-and-pike/) and check the current regulations.

@@ -1,0 +1,97 @@
+---
+layout: layouts/base.njk
+---
+{%- set cat = guideCategories | byId(category) -%}
+{%- set oneLoc = places[0] if places and places.length == 1 else null -%}
+<section class="page-hero{% if photo %} loc-hero{% endif %}"{% if oneLoc %} data-loc="{{ oneLoc }}"{% endif %}{% if photo %} style="--hero-photo: url('/assets/photos/{{ photo }}.webp')"{% endif %}>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <a href="/guides/#{{ cat.id }}">{{ cat.name }}</a></nav>
+    {%- if places and places.length %}
+    <p class="eyebrow">{% for p in places %}{% set gl = locations | byId(p) %}<span data-loc="{{ p }}"><span class="loc-dot" aria-hidden="true"></span>{{ gl.name }}, {{ gl.regionCode }}</span>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+    {%- endif %}
+    <h1>{{ heading or title }}</h1>
+    <p class="lead">{{ summary }}</p>
+    <p class="byline">By <a href="/about/">Captain {{ site.guide }}</a> · Updated <time datetime="{{ lastReviewed | isoDate }}">{{ lastReviewed | readableDate }}</time></p>
+  </div>
+</section>
+
+<div class="wrap with-aside page-body">
+  <article class="prose">
+    {{ content | safe }}
+
+    {%- if faqs and faqs.length %}
+    <section class="guide-faq" aria-labelledby="guide-faq-title">
+      <h2 id="guide-faq-title">Quick answers</h2>
+      {%- for f in faqs %}
+      <h3>{{ f.q }}</h3>
+      <p>{{ f.a | safe }}</p>
+      {%- endfor %}
+    </section>
+    {%- endif %}
+  </article>
+
+  <aside class="glance"{% if oneLoc %} data-loc="{{ oneLoc }}"{% endif %}>
+    <h2>Key facts</h2>
+    {%- if keyFacts %}
+    <dl>
+      {%- for k in keyFacts %}
+      <dt>{{ k.label }}</dt><dd>{{ k.value | safe }}</dd>
+      {%- endfor %}
+    </dl>
+    {%- endif %}
+    {%- if oneLoc %}
+    <a class="btn btn-gold btn-block" href="/availability/?location={{ oneLoc }}">See {{ (locations | byId(oneLoc)).name }} dates</a>
+    {%- else %}
+    <a class="btn btn-gold btn-block" href="/availability/">See open dates</a>
+    {%- endif %}
+  </aside>
+</div>
+
+{#- Related: species pages, other guides and recent reports from the same places -#}
+{%- set relSpecies = collections.species | relatedSpecies(places, species) -%}
+{%- set relGuides = collections.guides | relatedGuides(page.url, places) -%}
+{%- set relReports = collections.reports | inPlaces(places) | head(3) -%}
+
+{%- if relSpecies.length %}
+<section class="section section-alt">
+  <div class="wrap">
+    <h2 class="section-title">The fish</h2>
+    <div class="card-grid card-grid-3">
+      {%- for s in relSpecies | head(6) %}
+      {% include "partials/species-card.njk" %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{%- if relGuides.length %}
+<section class="section">
+  <div class="wrap">
+    <h2 class="section-title">More guides</h2>
+    <div class="card-grid card-grid-3">
+      {%- for g in relGuides %}
+      {% include "partials/guide-card.njk" %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{%- if relReports.length %}
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2>Latest from the water</h2></div>
+      <a class="link-arrow" href="/reports/">All fishing reports</a>
+    </div>
+    <div class="card-grid card-grid-3">
+      {%- for r in relReports %}
+      {% include "partials/report-card.njk" %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{% include "partials/cta.njk" %}

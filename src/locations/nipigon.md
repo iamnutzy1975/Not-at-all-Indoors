@@ -20,7 +20,7 @@ Lake Superior is an inland ocean and must always be treated like one. Every trip
 Nipigon is also home to two of my favourite boat tours:
 
 * **The Nipigon River Sunset Cruise:** a narrated golden-hour trip past St. Anne's Church on Lake Helen, the cable-stayed Trans-Canada bridge, the old railway bridge built from Vert Island sandstone, and the Red Rock pictographs.
-* **The Battle Island Lighthouse Cruise:** from Rossport through the volcanic islands of the North Shore to the 1871 lighthouse.
+* **The Battle Island Lighthouse Cruise:** from Rossport through the volcanic islands of the North Shore to the 1877 lighthouse.
 
 <h2 id="travel">Getting here</h2>
 

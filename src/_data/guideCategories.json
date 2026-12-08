@@ -1,0 +1,5 @@
+[
+  { "id": "species", "name": "Species guides", "blurb": "How, when and where to catch each fish, from the boat." },
+  { "id": "waters", "name": "Waters and places", "blurb": "The lakes, rivers and towns we fish, and what makes each one special." },
+  { "id": "planning", "name": "Planning your trip", "blurb": "Licences, what to bring, safety and getting the most from a guided day." }
+]

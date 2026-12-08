@@ -5,6 +5,6 @@
   { "label": "Trips & Rates", "url": "/trips/" },
   { "label": "Availability", "url": "/availability/" },
   { "label": "Reports", "url": "/reports/" },
-  { "label": "Gallery", "url": "/gallery/" },
+  { "label": "Guides", "url": "/guides/" },
   { "label": "About", "url": "/about/" }
 ]

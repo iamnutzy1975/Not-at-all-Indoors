@@ -97,6 +97,26 @@ layout: layouts/base.njk
   </div>
 </section>
 
+{%- set locGuides = collections.guides | guidesFor(location) %}
+{%- if locGuides.length %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Guides</p>
+        <h2>Know before you go</h2>
+      </div>
+      <a class="link-arrow" href="/guides/">All guides</a>
+    </div>
+    <div class="card-grid card-grid-3">
+      {%- for g in locGuides | head(6) %}
+      {% include "partials/guide-card.njk" %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
 {%- set locPhotos = gallery | whereEq("location", location) %}
 {%- if locPhotos.length %}
 <section class="section">

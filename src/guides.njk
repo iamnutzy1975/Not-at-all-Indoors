@@ -1,0 +1,26 @@
+---
+layout: layouts/page.njk
+permalink: /guides/
+title: Fishing Guides for Nipigon, Edmonton & Invermere
+eyebrow: Guides
+heading: Know before you go
+lead: How, when and where to catch Brook Trout, Lake Trout, Salmon, Walleye, Pike and Bass in Nipigon, Edmonton and Invermere, plus licences and trip planning. Written by Captain Gord Nuttall and kept up to date.
+description: "Fishing guides from Captain Gord Nuttall: when and how to catch Brook Trout, Lake Trout, Walleye, Pike and Bass on Lake Superior, the Nipigon River, Edmonton-area lakes and the Columbia Valley, plus licences and trip planning."
+wide: true
+---
+<p class="guides-intro">These guides don't go out of date. For what's biting this week, see the <a href="/reports/">fishing reports</a>.</p>
+
+{%- for cat in guideCategories %}
+{%- set list = collections.guides | whereData("category", cat.id) %}
+{%- if list.length %}
+<section class="guide-group" id="{{ cat.id }}">
+  <h2>{{ cat.name }}</h2>
+  <p class="guide-group-blurb">{{ cat.blurb }}</p>
+  <div class="card-grid card-grid-3">
+    {%- for g in list %}
+    {% include "partials/guide-card.njk" %}
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+{%- endfor %}

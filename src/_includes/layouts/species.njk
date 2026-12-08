@@ -26,6 +26,13 @@ layout: layouts/base.njk
       {% if trophy %}<dt>Trophy class</dt><dd>{{ trophy }}</dd>{% endif %}
     </dl>
     <a class="btn btn-gold btn-block" href="/availability/?location={{ loc.id }}">See {{ loc.name }} dates</a>
+    {%- set myGuides = collections.guides | guidesFor(location, slug) %}
+    {%- if myGuides.length %}
+    <h3>In-depth guide{% if myGuides.length > 1 %}s{% endif %}</h3>
+    <ul class="glance-links">
+      {%- for g in myGuides %}<li><a href="{{ g.url }}">{{ g.data.heading or g.data.title }}</a></li>{% endfor %}
+    </ul>
+    {%- endif %}
   </aside>
 </div>
 

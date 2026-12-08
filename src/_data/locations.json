@@ -15,7 +15,7 @@
     "meetingPoint": "Boat launch on the lake we're fishing that day, confirmed 48 hours before your trip",
     "lat": 53.5461,
     "lng": -113.4938,
-    "note": "Catch and release, unless you hold a valid drawn harvest tag."
+    "note": "Walleye are catch and release on most lakes here. Alberta residents can buy a limited Special Harvest Licence for walleye on a few lakes."
   },
   {
     "id": "nipigon",
@@ -45,7 +45,7 @@
     "waters": ["Lakes around Invermere and the Columbia Valley"],
     "species": ["largemouth-bass"],
     "season": { "start": "08-25", "end": "09-10" },
-    "licence": { "name": "BC freshwater fishing licence", "url": "https://www.fishing.gov.bc.ca/" },
+    "licence": { "name": "BC freshwater fishing licence", "url": "https://www2.gov.bc.ca/gov/content/sports-culture/recreation/fishing-hunting/fishing/recreational-freshwater-fishing-licence" },
     "airport": "Calgary International (YYC), about 3 hours east",
     "meetingPoint": "Boat launch confirmed 48 hours before your trip",
     "lat": 50.5065,

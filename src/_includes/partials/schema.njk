@@ -97,6 +97,27 @@
       "mainEntityOfPage": {{ pageUrl | dump | safe }}
     },
     {%- endif %}
+    {%- if ogType == "guide" %}
+    {
+      "@type": "Article",
+      "@id": {{ (pageUrl + "#article") | dump | safe }},
+      "headline": {{ (heading or title) | dump | safe }},
+      "description": {{ (summary or pageDescription) | dump | safe }},
+      "datePublished": {{ page.date | isoDate | dump | safe }},
+      "dateModified": {{ lastReviewed | isoDate | dump | safe }},
+      "inLanguage": "en-CA",
+      "author": { "@id": {{ (base + "/#gord") | dump | safe }} },
+      "publisher": { "@id": {{ (base + "/#business") | dump | safe }} },
+      "image": {{ ((("/assets/photos/" + photo + ".webp") if photo else site.ogImage) | absoluteUrl(base)) | dump | safe }},
+      {%- if keywords %}
+      "keywords": {{ keywords | join(", ") | dump | safe }},
+      {%- endif %}
+      "about": [
+        {%- for p in places %}{ "@id": {{ (("/" + p + "/") | absoluteUrl(base) + "#business") | dump | safe }} }{% if not loop.last %}, {% endif %}{% endfor %}
+      ],
+      "mainEntityOfPage": {{ pageUrl | dump | safe }}
+    },
+    {%- endif %}
     {%- if faqs %}
     {
       "@type": "FAQPage",
@@ -123,7 +144,10 @@
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ (base + "/") | dump | safe }} }
           {%- if page.url != "/" %}
-          {%- if loc and not isLocationPage and ogType != "article" %},
+          {%- if ogType == "guide" %},
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": {{ ("/guides/" | absoluteUrl(base)) | dump | safe }} },
+          { "@type": "ListItem", "position": 3, "name": {{ (heading or title) | dump | safe }}, "item": {{ pageUrl | dump | safe }} }
+          {%- elif loc and not isLocationPage and ogType != "article" %},
           { "@type": "ListItem", "position": 2, "name": {{ loc.name | dump | safe }}, "item": {{ (("/" + loc.id + "/") | absoluteUrl(base)) | dump | safe }} },
           { "@type": "ListItem", "position": 3, "name": {{ (name or title) | dump | safe }}, "item": {{ pageUrl | dump | safe }} }
           {%- elif ogType == "article" %},

@@ -26,4 +26,4 @@ Our Edmonton season lines up with the best of it: in spring and early summer, po
 
 Steel leaders are always rigged: those razor-sharp teeth cut regular line like butter.
 
-> **Alberta regulations:** we fish catch and release unless you hold a valid drawn harvest tag.
+> **Alberta regulations:** pike limits vary by lake and change from year to year. On my boat, big pike go back. Check the current Alberta regulations, and see the [Edmonton walleye and pike guide](/guides/edmonton-walleye-and-pike/).

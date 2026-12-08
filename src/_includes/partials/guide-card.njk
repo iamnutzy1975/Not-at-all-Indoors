@@ -1,0 +1,6 @@
+{#- Expects: g (guide page) -#}
+<a class="card guide-card" href="{{ g.url }}"{% if g.data.places and g.data.places.length == 1 %} data-loc="{{ g.data.places[0] }}"{% endif %}>
+  <p class="card-kicker">{{ (guideCategories | byId(g.data.category)).name }}{% for p in g.data.places %} · <span data-loc="{{ p }}"><span class="loc-dot" aria-hidden="true"></span>{{ (locations | byId(p)).name }}</span>{% endfor %}</p>
+  <h3>{{ g.data.heading or g.data.title }}</h3>
+  <p>{{ g.data.cardText or g.data.summary }}</p>
+</a>

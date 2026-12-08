@@ -53,6 +53,12 @@ Private guided fishing charters and boat tours with Captain {{ site.guide | safe
 - Electronics: {{ site.boat.electronics | safe }}
 - Capacity: {{ site.boat.anglers }} anglers fishing, or {{ site.boat.guests }} guests for family trips and cruises
 
+## Guides (evergreen: species, waters, licences, planning)
+- Index: {{ "/guides/" | absoluteUrl(site.url) | safe }}
+{%- for g in collections.guides %}
+- [{{ (g.data.heading or g.data.title) | safe }}]({{ g.url | absoluteUrl(site.url) | safe }}): {{ g.data.summary | safe }}
+{%- endfor %}
+
 ## Fishing reports
 {%- for r in collections.reports %}
 - [{{ (r.data.heading or r.data.title) | safe }}]({{ r.url | absoluteUrl(site.url) | safe }}) ({{ r.date | isoDate }}, {{ (locations | byId(r.data.location)).name }}): {{ r.data.summary | safe }}

@@ -701,3 +701,17 @@ a.slot-btn:hover { color: var(--text); background: color-mix(in srgb, var(--loc,
 .booking-form { position: relative; }
 .form-error { margin: 0; padding: 0.9rem 1rem; border-radius: var(--radius-sm); background: rgba(224, 122, 95, 0.15); border: 1px solid var(--danger); }
 .booking-form button[disabled] { opacity: 0.6; cursor: progress; }
+
+/* ---------- Guides ---------- */
+.byline { margin: 1rem 0 0; font-size: 0.92rem; color: var(--muted); }
+.byline a { color: inherit; }
+.page-hero .eyebrow [data-loc] { white-space: nowrap; }
+.guides-intro { color: var(--muted); max-width: 70ch; }
+.guide-group { margin-top: 2.5rem; scroll-margin-top: calc(var(--header-h) + 1rem); }
+.guide-group h2 { margin-bottom: 0.3rem; }
+.guide-group-blurb { color: var(--muted); margin: 0 0 1.2rem; }
+.guide-card .card-kicker [data-loc] { white-space: nowrap; }
+.guide-faq { margin-top: 2.5rem; }
+.guide-faq h3 { font-size: 1.05rem; margin: 1.4rem 0 0.4rem; }
+@media (max-width: 640px) { .prose table { font-size: 0.92rem; display: block; overflow-x: auto; } .prose th, .prose td { padding: 0.55rem 0.5rem; } }
+.glance-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; font-size: 0.95rem; }

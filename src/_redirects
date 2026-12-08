@@ -15,7 +15,7 @@
 /profile/gord-nuttall                 /about/   301
 /contact-us                           /book/    301
 /fishing-tours-faqs                   /faq/     301
-/article/ontario-fishing-license-information  /faq/#licence  301
+/article/ontario-fishing-license-information  /guides/fishing-licences-ontario-alberta-bc/  301
 /rates                                /trips/   301
 /ontario-ca-fishing-tours-charter-rates  /trips/  301
 /ontario-ca-fishing-tours-charter-rates/2hr-sunset-cruise-nipigon-on-not-at-all-indoors  /trips/#sunset-cruise  301
@@ -27,7 +27,7 @@
 /ontario-ca-fishing-tours-charter-photos    /gallery/  301
 /ontario-ca-fishing-tours-charter-photos/*  /gallery/  301
 /ontario-ca-fishing-tours-charter-reviews   /         301
-/ontario-ca-fishing-tours-species           /#locations  301
+/ontario-ca-fishing-tours-species           /nipigon/  301
 /ontario-ca-fishing-tours-reports           /reports/  301
 /ontario-ca-fishing-tours-reports/ontario-park-riverside-ca-winter-is-gone-open-water-is-here-may-09-2026  /reports/2026-05-08-open-water-is-here/  301
 /ontario-ca-fishing-tours-reports/lake-superior-clear-skies-glass-water-and-spring-song-birds-june-01-2026  /reports/2026-05-31-clear-skies-glass-water/  301
@@ -41,9 +41,9 @@
 /ontario-ca-fishing-tours-reports/*  /reports/  301
 /Ontario-CA-fishing-tours-reports     /reports/  301
 /Ontario-CA-fishing-tours-reports/*   /reports/  301
-/article/things-to-do-in-nipigon-ontario-ca  /nipigon/  301
-/article                              /reports/  301
-/article/*                            /reports/  301
+/article/things-to-do-in-nipigon-ontario-ca  /guides/things-to-do-in-nipigon/  301
+/article                              /guides/  301
+/article/*                            /guides/  301
 /profile/*                            /about/    301
 /sitemap/*                            /sitemap.xml  301
 /undefined/*                          /gallery/  301

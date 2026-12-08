@@ -41,7 +41,7 @@ module.exports = {
           q: "Do I need a fishing licence?",
           a: "<p>Yes. Everyone fishing needs a valid licence for the province, bought online before the trip:</p>" +
             list(locations.map((l) => `${l.name}: <a href="${l.licence.url}" rel="noopener">${l.licence.name}</a>`)) +
-            "<p>Rules for children and seniors vary by province, so check the official page. Guests on sightseeing cruises don't need a licence.</p>",
+            "<p>Rules for children and seniors vary by province, so check the official page. Guests on sightseeing cruises don't need a licence. The <a href=\"/guides/fishing-licences-ontario-alberta-bc/\">fishing licence guide</a> explains how each province works for visitors.</p>",
         },
         {
           id: "guests",

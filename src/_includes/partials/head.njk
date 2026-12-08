@@ -12,7 +12,10 @@
 {%- endif %}
 <meta name="theme-color" content="#121619">
 
-<meta property="og:type" content="{{ 'article' if ogType == 'article' else 'website' }}">
+<meta property="og:type" content="{{ 'article' if ogType == 'article' or ogType == 'guide' else 'website' }}">
+{%- if ogType == "guide" %}
+<meta property="article:modified_time" content="{{ lastReviewed | isoDate }}">
+{%- endif %}
 <meta property="og:site_name" content="{{ site.name }}">
 <meta property="og:title" content="{{ pageTitle }}">
 <meta property="og:description" content="{{ pageDescription }}">
