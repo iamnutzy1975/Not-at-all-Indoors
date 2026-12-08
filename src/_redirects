@@ -9,3 +9,37 @@
 /gear/                   /about/#boat             301
 /travel/                 /nipigon/#travel         301
 /contact/                /book/                   301
+
+# Old Guidesly site (www.not-at-all-indoors.com) -> new pages
+/captain-gord-nuttall-of-ontario-ca   /about/   301
+/profile/gord-nuttall                 /about/   301
+/contact-us                           /book/    301
+/faq                                  /trips/   301
+/fishing-tours-faqs                   /trips/   301
+/article/ontario-fishing-license-information  /trips/  301
+/rates                                /trips/   301
+/ontario-ca-fishing-tours-charter-rates  /trips/  301
+/ontario-ca-fishing-tours-charter-rates/2hr-sunset-cruise-nipigon-on-not-at-all-indoors  /trips/#sunset-cruise  301
+/ontario-ca-fishing-tours-charter-rates/4hr-lake-trip-ontario-ca-not-at-all-indoors  /trips/#fishing-charter  301
+/ontario-ca-fishing-tours-charter-rates/battle-island-lighthouse-adventure-cruise  /trips/#battle-island  301
+/ontario-ca-fishing-tours-charter-rates/kid-friendly-lake-fishing-nipigon-not-at-all-indoors  /trips/#family-adventure  301
+/ontario-ca-fishing-tours-charter-rates/trophy-walleye-northern-pike-charters-edmonton-alberta  /edmonton/  301
+/ontario-ca-fishing-tours-charter-rates/*  /trips/  301
+/ontario-ca-fishing-tours-charter-photos    /gallery/  301
+/ontario-ca-fishing-tours-charter-photos/*  /gallery/  301
+/ontario-ca-fishing-tours-charter-reviews   /         301
+/ontario-ca-fishing-tours-species           /#locations  301
+/ontario-ca-fishing-tours-reports           /reports/  301
+/ontario-ca-fishing-tours-reports/ontario-park-riverside-ca-winter-is-gone-open-water-is-here-may-09-2026  /reports/2026-05-08-open-water-is-here/  301
+/ontario-ca-fishing-tours-reports/lake-superior-clear-skies-glass-water-and-spring-song-birds-june-01-2026  /reports/2026-05-31-clear-skies-glass-water/  301
+/ontario-ca-fishing-tours-reports/lake-superior-cold-water-fishing-june-07-2026  /reports/2026-06-06-cold-water-fishing/  301
+/ontario-ca-fishing-tours-reports/lake-superior-nipigon-scouting-mapping-history-new-patterns-june-08-2026  /reports/2026-06-07-nipigon-scouting/  301
+/ontario-ca-fishing-tours-reports/lake-superior-auto-pilot-pike-june-10-2026  /reports/2026-06-09-autopilot-pike/  301
+/ontario-ca-fishing-tours-reports/lake-superior-rainshine-june-13-2026  /reports/2026-06-12-rainshine/  301
+/ontario-ca-fishing-tours-reports/lake-superior-wind-and-waves-july-24-2026  /reports/2026-07-21-wind-and-waves/  301
+/ontario-ca-fishing-tours-reports/lake-superior-mystical-massive-lake-trout-july-28-2026  /reports/2026-07-26-mystical-massive-lake-trout/  301
+/ontario-ca-fishing-tours-reports/lake-superior-tank-grant-nm-sight-seeing-first-fishing-just-to-see-what-was-happening-this-late-in-the-season-when-the-water-is-warmer-september-01-2026  /reports/2026-08-09-sightseeing-first/  301
+/ontario-ca-fishing-tours-reports/*  /reports/  301
+/sitemap                              /sitemap.xml  301
+/privacy-policy                       /         301
+/terms-of-service                     /         301
