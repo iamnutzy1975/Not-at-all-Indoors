@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en-CA" class="no-js">
+<head>
+  {% include "partials/head.njk" %}
+</head>
+<body class="{{ bodyClass or 'page' }}">
+  <main id="main">
+    {{ content | safe }}
+  </main>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

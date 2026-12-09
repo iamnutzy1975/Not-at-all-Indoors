@@ -133,6 +133,7 @@ window.naiTrack = function (name, params, done) {
 // GA4's enhanced measurement.
 (function () {
   function areaOf(node) {
+    if (node.closest(".linkbio")) return "links_page";
     if (node.closest(".site-header")) return "header";
     if (node.closest(".site-footer")) return "footer";
     if (node.closest(".hero, .page-hero")) return "hero";
@@ -180,7 +181,7 @@ window.naiTrack = function (name, params, done) {
     if (a.classList.contains("photo-link")) return naiTrack("view_photo", { photo: href.split("/").pop() });
 
     var isBook = /^\/book\/?(\?|$)/.test(href);
-    if (a.matches(".btn, .link-arrow, .site-nav a, .card") || isBook) {
+    if (a.matches(".btn, .link-arrow, .site-nav a, .card, .linkbio a") || isBook) {
       var dest = new URL(href || location.href, location.href);
       trackLink(e, a, isBook ? "book_click" : "cta_click", {
         link_text: textOf(a).slice(0, 60),

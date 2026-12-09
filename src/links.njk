@@ -1,0 +1,53 @@
+---
+layout: layouts/bare.njk
+permalink: /links/
+title: Links
+description: "Book a guided fishing trip, see open dates and read the latest fishing report from Captain Gord Nuttall in Edmonton, Nipigon and Invermere."
+bodyClass: page links-page
+noindex: true
+---
+{%- set latest = collections.reports[0] -%}
+{%- set phoneHref = site.phone | telHref -%}
+<div class="linkbio">
+  <header class="linkbio-head">
+    <a class="linkbio-logo" href="/" aria-label="{{ site.name }}, home">{% include "partials/logo.njk" %}</a>
+    <h1>{{ site.name }}</h1>
+    <p>Private fishing charters with Captain {{ site.guide }}<br>Edmonton · Nipigon · Invermere</p>
+  </header>
+
+  <nav class="linkbio-links" aria-label="Links">
+    <a class="btn btn-gold btn-block" href="/book/">Book a trip</a>
+    <a class="btn btn-green btn-block" href="/availability/">See open dates</a>
+    {%- if latest %}
+    <a class="linkbio-report" href="{{ latest.url }}">
+      {%- if latest.data.photos and latest.data.photos[0] %}
+      <img src="/assets/photos/thumbs/{{ latest.data.photos[0].file }}.webp" alt="" width="64" height="64" loading="lazy">
+      {%- endif %}
+      <span><small>Latest fishing report · {{ latest.date | monthDay }}</small> {{ latest.data.title }}</span>
+    </a>
+    {%- endif %}
+    <a class="btn btn-ghost btn-block" href="/trips/">Trips &amp; rates</a>
+    <a class="btn btn-ghost btn-block" href="/guides/">Fishing guides</a>
+    <a class="btn btn-ghost btn-block" href="/reports/">All fishing reports</a>
+  </nav>
+
+  <section class="linkbio-season" aria-label="Season">
+    <h2>Where the boat is</h2>
+    {%- for loc in locations | sort(false, false, "season.start") %}
+    <a href="/{{ loc.id }}/" style="--loc: {{ loc.color }}">
+      <strong>{{ loc.name }}, {{ loc.regionCode }}</strong>
+      <span>{{ loc.season.start | seasonDateShort }} – {{ loc.season.end | seasonDateShort }}</span>
+    </a>
+    {%- endfor %}
+  </section>
+
+  <div class="linkbio-contact">
+    <a class="btn btn-ghost btn-sm" href="tel:{{ phoneHref }}">Call</a>
+    {%- if site.whatsapp %}
+    <a class="btn btn-ghost btn-sm" href="https://wa.me/{{ phoneHref | replace('+', '') }}">WhatsApp</a>
+    {%- endif %}
+    <a class="btn btn-ghost btn-sm" href="mailto:{{ site.email }}">Email</a>
+  </div>
+
+  <p class="linkbio-foot"><a href="/">not-at-all-indoors.com</a></p>
+</div>

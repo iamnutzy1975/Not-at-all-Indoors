@@ -28,6 +28,12 @@ module.exports = function (eleventyConfig) {
     return `${MONTHS_LONG[m - 1]} ${d}`;
   });
 
+  // "08-25" -> "Aug 25"
+  eleventyConfig.addFilter("seasonDateShort", (md) => {
+    const [m, d] = md.split("-").map(Number);
+    return `${MONTHS[m - 1]} ${d}`;
+  });
+
   // Look up records by id
   eleventyConfig.addFilter("byId", (list, id) => list.find((x) => x.id === id));
   eleventyConfig.addFilter("whereIncludes", (list, key, value) => list.filter((x) => (x[key] || []).includes(value)));
