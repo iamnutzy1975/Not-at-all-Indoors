@@ -30,7 +30,7 @@
 {%- if preloadImage %}
 <link rel="preload" href="{{ preloadImage }}" as="image" fetchpriority="high">
 {%- endif %}
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/site.css?v={{ build.version }}">
 <style>:root{ {%- for l in locations %}--loc-{{ l.id }}:{{ l.color }};{% endfor -%} }</style>
 <script>document.documentElement.classList.replace("no-js", "js");</script>
 {%- if site.analytics.ga4 %}
