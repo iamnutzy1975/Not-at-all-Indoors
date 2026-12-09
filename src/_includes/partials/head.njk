@@ -33,5 +33,20 @@
 <link rel="stylesheet" href="/assets/css/site.css">
 <style>:root{ {%- for l in locations %}--loc-{{ l.id }}:{{ l.color }};{% endfor -%} }</style>
 <script>document.documentElement.classList.replace("no-js", "js");</script>
+{%- if site.analytics.ga4 %}
+{#- Google Analytics 4: only on the live domain, so previews and local builds don't count -#}
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+if (location.hostname === {{ (site.url | replace("https://", "")) | dump | safe }}) {
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id={{ site.analytics.ga4 }}";
+  document.head.appendChild(s);
+  gtag("js", new Date());
+  gtag("config", "{{ site.analytics.ga4 }}"{% if noindex or page.url == "/404.html" %}, { page_type: "{{ 'not_found' if page.url == '/404.html' else 'utility' }}" }{% endif %});
+}
+</script>
+{%- endif %}
 
 {% include "partials/schema.njk" %}

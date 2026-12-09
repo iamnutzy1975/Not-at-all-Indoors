@@ -113,3 +113,66 @@
     if (any) sessionStorage.setItem("utm", JSON.stringify(utm));
   } catch (e) { /* storage blocked */ }
 })();
+
+// ---- Analytics (Google Analytics 4) ---------------------------------------
+// naiTrack(name, params, done) sends a GA4 event when the tag is on the page,
+// and is safe to call when it isn't (ad blockers, previews, local builds).
+// "done" runs once the hit is sent, or after 1.5 s, so a redirect never waits long.
+// Never put names, emails or phone numbers in event parameters.
+window.naiTrack = function (name, params, done) {
+  params = params || {};
+  var finished = false;
+  var finish = function () { if (!finished && done) { finished = true; done(); } };
+  if (typeof window.gtag !== "function") { finish(); return; }
+  if (done) { params.event_callback = finish; params.event_timeout = 1500; setTimeout(finish, 1600); }
+  window.gtag("event", name, params);
+};
+
+// Clicks: calls, emails, WhatsApp, booking buttons, menu links, slot picks,
+// location filters and photos. Outbound links and scrolling are measured by
+// GA4's enhanced measurement.
+(function () {
+  function areaOf(node) {
+    if (node.closest(".site-header")) return "header";
+    if (node.closest(".site-footer")) return "footer";
+    if (node.closest(".hero, .page-hero")) return "hero";
+    if (node.closest(".cta, .cta-band")) return "cta_band";
+    if (node.closest("aside")) return "sidebar";
+    if (node.closest(".card")) return "card";
+    return "content";
+  }
+  function textOf(node) {
+    var heading = node.querySelector("h2, h3");
+    return (node.getAttribute("aria-label") || (heading && heading.textContent) || node.textContent || "").replace(/\s+/g, " ").trim().slice(0, 100);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a, button");
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    var area = areaOf(a);
+
+    if (/^tel:/i.test(href)) return naiTrack("contact_click", { method: "phone", link_area: area });
+    if (/^mailto:/i.test(href)) return naiTrack("contact_click", { method: "email", link_area: area });
+    if (/wa\.me|whatsapp/i.test(href)) return naiTrack("contact_click", { method: "whatsapp", link_area: area });
+
+    if (a.classList.contains("slot-btn") && href) {
+      var q = new URL(href, location.href).searchParams;
+      return naiTrack("select_slot", { location: q.get("location"), slot: q.get("slot"), slot_date: q.get("date") });
+    }
+    if (a.matches("button[data-filter]")) {
+      return naiTrack("filter_location", { location: a.dataset.filter, page_type: location.pathname.split("/")[1] || "home" });
+    }
+    if (a.classList.contains("photo-link")) return naiTrack("view_photo", { photo: href.split("/").pop() });
+
+    var isBook = /^\/book\/?(\?|$)/.test(href);
+    if (a.matches(".btn, .link-arrow, .site-nav a, .card") || isBook) {
+      var dest = new URL(href || location.href, location.href);
+      naiTrack(isBook ? "book_click" : "cta_click", {
+        link_text: textOf(a).slice(0, 60),
+        link_url: dest.pathname + dest.search,
+        link_area: area,
+        location: dest.searchParams.get("location") || undefined,
+      });
+    }
+  });
+})();

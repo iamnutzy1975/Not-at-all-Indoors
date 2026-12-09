@@ -8,6 +8,7 @@
   "whatsapp": true,
   "email": "gord.nuttall@gmail.com",
   "experienceYears": 14,
+  "analytics": { "ga4": "G-SGMCN0F8EF" },
   "boat": {
     "name": "OFFline",
     "model": "18 ft Lund Tyee (2014)",

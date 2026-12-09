@@ -32,6 +32,12 @@
     (children || []).forEach(function (c) { if (c) e.appendChild(c); });
     return e;
   }
+  // GA4 events through site.js's helper; does nothing if analytics isn't loaded
+  function track(name, params, done) {
+    if (typeof window.naiTrack === "function") window.naiTrack(name, params, done);
+    else if (done) done();
+  }
+
   function price(hours, guests) {
     var b = DATA.booking;
     return b.hourlyRate * Math.max(hours, b.minimumHours) + b.extraGuest * (guests - 1);
@@ -375,6 +381,19 @@
         Object.keys(utm).forEach(function (k) { payload[k] = utm[k]; });
       } catch (err) { /* storage blocked */ }
 
+      // Analytics: trip details only, never the visitor's name, email or phone
+      var ev = {
+        location: loc.id,
+        trip: t.id,
+        trip_length: dur.id,
+        guests: g,
+        gift: f.gift.checked ? "yes" : "no",
+        lead_source: f.source && f.source.value ? f.source.value : "(not set)",
+        value: price(dur.hours, g),
+        currency: DATA.booking.currency,
+      };
+      track("booking_submit", ev);
+
       var btn = form.querySelector("button[type=submit]");
       var errBox = form.querySelector(".form-error");
       errBox.hidden = true;
@@ -382,17 +401,29 @@
       fetch(form.action, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) })
         .then(function (r) { return r.json().catch(function () { return { ok: false, fallback: true }; }).then(function (j) { j.status = r.status; return j; }); })
         .then(function (j) {
-          if (j.ok) { window.location.href = "/book/thanks/?location=" + encodeURIComponent(loc.id) + (f.gift.checked ? "&gift=1" : ""); return; }
+          if (j.ok) {
+            var go = function () { window.location.href = "/book/thanks/?location=" + encodeURIComponent(loc.id) + (f.gift.checked ? "&gift=1" : ""); };
+            track("generate_lead", Object.assign({ lead_method: "form" }, ev), go);
+            return;
+          }
           btn.disabled = false;
-          if (j.fallback) { openMail(); return; }
+          if (j.fallback) { track("booking_email_fallback", ev); openMail(); return; }
+          track("booking_error", { location: loc.id, error_message: (j.error || "unknown").slice(0, 100) });
           errBox.textContent = j.error || "Something went wrong. Please check the form.";
           errBox.hidden = false;
           errBox.scrollIntoView({ behavior: "smooth", block: "center" });
         })
-        .catch(function () { btn.disabled = false; openMail(); });
+        .catch(function () { btn.disabled = false; track("booking_email_fallback", ev); openMail(); });
     });
 
     var opened = Date.now();
+    // First touch of the form counts as a booking start (once per page view)
+    var started = false;
+    form.addEventListener("input", function () {
+      if (started) return;
+      started = true;
+      track("booking_start", { location: f.location.value || "(not set)" });
+    });
     var giftFor = form.querySelector(".gift-for");
     f.gift.addEventListener("change", function () { giftFor.hidden = !f.gift.checked; });
 
