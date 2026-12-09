@@ -145,6 +145,21 @@ window.naiTrack = function (name, params, done) {
     var heading = node.querySelector("h2, h3");
     return (node.getAttribute("aria-label") || (heading && heading.textContent) || node.textContent || "").replace(/\s+/g, " ").trim().slice(0, 100);
   }
+  // A click that leaves the page can unload it before gtag sends the hit, so
+  // plain same-tab links wait for the hit (at most 1.6 s) and then navigate.
+  function trackLink(e, a, name, params) {
+    var leaves = a.tagName === "A" && a.href && !e.defaultPrevented && e.button === 0 &&
+      !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) &&
+      (!a.target || a.target === "_self") && !a.hasAttribute("download") &&
+      a.origin === location.origin && typeof window.gtag === "function";
+    if (!leaves) return naiTrack(name, params);
+    var url = a.href;
+    var here = location.href.split("#")[0];
+    if (url.split("#")[0] === here) return naiTrack(name, params);
+    e.preventDefault();
+    naiTrack(name, params, function () { location.href = url; });
+  }
+
   document.addEventListener("click", function (e) {
     var a = e.target.closest("a, button");
     if (!a) return;
@@ -157,7 +172,7 @@ window.naiTrack = function (name, params, done) {
 
     if (a.classList.contains("slot-btn") && href) {
       var q = new URL(href, location.href).searchParams;
-      return naiTrack("select_slot", { location: q.get("location"), slot: q.get("slot"), slot_date: q.get("date") });
+      return trackLink(e, a, "select_slot", { location: q.get("location"), slot: q.get("slot"), slot_date: q.get("date") });
     }
     if (a.matches("button[data-filter]")) {
       return naiTrack("filter_location", { location: a.dataset.filter, page_type: location.pathname.split("/")[1] || "home" });
@@ -167,7 +182,7 @@ window.naiTrack = function (name, params, done) {
     var isBook = /^\/book\/?(\?|$)/.test(href);
     if (a.matches(".btn, .link-arrow, .site-nav a, .card") || isBook) {
       var dest = new URL(href || location.href, location.href);
-      naiTrack(isBook ? "book_click" : "cta_click", {
+      trackLink(e, a, isBook ? "book_click" : "cta_click", {
         link_text: textOf(a).slice(0, 60),
         link_url: dest.pathname + dest.search,
         link_area: area,
