@@ -183,13 +183,13 @@ p { margin: 0 0 1em; }
   padding: calc(var(--header-h) + 3rem) 0 clamp(3rem, 8vw, 6rem);
   background:
     linear-gradient(180deg, rgba(10, 12, 14, 0.55) 0%, rgba(10, 12, 14, 0.25) 35%, rgba(18, 22, 25, 0.85) 80%, var(--bg) 100%),
-    url("/assets/hero-catch.jpg") 62% 30% / cover no-repeat;
+    url("/assets/hero-home.jpg") 60% 18% / cover no-repeat;
 }
 .hero h1 { max-width: 14ch; font-size: clamp(2.6rem, 7vw, 5rem); text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6); }
 .hero h1 em { font-style: normal; color: var(--gold); }
 .hero .lead { color: #e2e7e4; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.75rem; }
-@media (max-width: 700px) { .hero { background-position: center, 58% 30%; } }
+@media (max-width: 700px) { .hero { background-position: center, 62% 30%; } }
 
 .stats {
   display: grid; grid-template-columns: repeat(4, 1fr);
