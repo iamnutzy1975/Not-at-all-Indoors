@@ -417,6 +417,7 @@ a.card:hover { transform: translateY(-4px); border-color: rgba(212, 175, 55, 0.5
 .loc-hero h1, .loc-hero .lead,
 .photo-hero h1, .photo-hero .lead { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.7); }
 .loc-hero .lead, .photo-hero .lead { color: #e8ece9; }
+.photo-hero .crumbs, .photo-hero .crumbs a { color: #e2e7e4; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7); }
 
 .facts {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: -1.75rem 0 0; position: relative; z-index: 2;

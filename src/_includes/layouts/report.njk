@@ -3,7 +3,8 @@ layout: layouts/base.njk
 ogType: article
 ---
 {%- set loc = locations | byId(location) -%}
-<section class="page-hero" data-loc="{{ loc.id }}">
+{%- set cover = photos[0] if (photos and photos.length) else null -%}
+<section class="page-hero{% if cover %} photo-hero{% endif %}" data-loc="{{ loc.id }}"{% if cover %} style="--hero-photo: url('/assets/photos/{{ cover.file }}.webp'); --hero-pos: {{ heroPos or cover.pos or 'center 40%' }}"{% endif %}>
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/reports/">Reports</a> <span aria-hidden="true">/</span> <a href="/reports/?location={{ loc.id }}">{{ loc.name }}</a></nav>
     <p class="eyebrow"><span class="loc-dot" aria-hidden="true"></span><time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>{% if waters %} · {{ waters }}{% endif %}</p>
@@ -15,7 +16,8 @@ ogType: article
 <div class="wrap with-aside page-body">
   <article class="prose">
     {{ content | safe }}
-    {%- if photos and photos.length %}
+    {#- The first photo is already the header background, so only show a grid when there are more -#}
+    {%- if photos and photos.length > 1 %}
     <div class="report-photos">
       {%- set photoList = photos %}
       {% include "partials/photo-grid.njk" %}
