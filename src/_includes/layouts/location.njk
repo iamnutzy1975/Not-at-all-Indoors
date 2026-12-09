@@ -5,7 +5,7 @@ layout: layouts/base.njk
 {%- set locSpecies = collections.species | whereLocation(location) -%}
 {%- set locReports = collections.reports | whereLocation(location) -%}
 {%- set locTrips = trips | whereIncludes("locations", location) -%}
-<section class="page-hero loc-hero" data-loc="{{ loc.id }}"{% if heroPhoto %} style="--hero-photo: url('/assets/photos/{{ heroPhoto }}.webp')"{% endif %}>
+<section class="page-hero loc-hero" data-loc="{{ loc.id }}"{% if heroImage %} style="--hero-photo: url('{{ heroImage }}'){% if heroPos %}; --hero-pos: {{ heroPos }}{% endif %}"{% elif heroPhoto %} style="--hero-photo: url('/assets/photos/{{ heroPhoto }}.webp')"{% endif %}>
   <div class="wrap">
     <p class="eyebrow"><span class="loc-dot" aria-hidden="true"></span>{{ loc.name }}, {{ loc.region }}</p>
     <h1>{{ heading or title }}</h1>

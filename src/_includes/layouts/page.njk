@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 ---
-<section class="page-hero">
+<section class="page-hero{% if heroImage %} photo-hero{% endif %}"{% if heroImage %} style="--hero-photo: url('{{ heroImage }}'){% if heroPos %}; --hero-pos: {{ heroPos }}{% endif %}"{% endif %}>
   <div class="wrap">
     {% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
     <h1>{{ heading or title }}</h1>

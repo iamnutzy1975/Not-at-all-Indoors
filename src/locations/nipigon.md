@@ -4,8 +4,9 @@ permalink: /nipigon/
 title: Nipigon & Thunder Bay Area Fishing Charters
 heading: "Nipigon: Lake Superior's North Shore"
 description: "Lake Superior fishing charters and boat tours in Nipigon, about 1 hr 15 min east of Thunder Bay: trophy Brook Trout, Lake Trout, Salmon, Rainbow Trout, Smallmouth Bass, Walleye and Pike on Lake Superior and the Nipigon River."
-heroPhoto: nipigon-lake-calm-waters-cliffs-2554
-preloadImage: /assets/photos/nipigon-lake-calm-waters-cliffs-2554.webp
+heroImage: /assets/hero-catch.jpg
+heroPos: "55% 30%"
+preloadImage: /assets/hero-catch.jpg
 ---
 ## World-class water
 

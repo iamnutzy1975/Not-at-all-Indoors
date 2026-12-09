@@ -1,4 +1,7 @@
 ---
+heroImage: /assets/heroes/edmonton.jpg
+heroPos: "center 30%"
+preloadImage: /assets/heroes/edmonton.jpg
 location: edmonton
 permalink: /edmonton/
 title: Edmonton Walleye & Pike Fishing Charters

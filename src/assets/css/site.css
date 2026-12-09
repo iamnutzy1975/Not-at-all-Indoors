@@ -407,15 +407,16 @@ a.card:hover { transform: translateY(-4px); border-color: rgba(212, 175, 55, 0.5
 
 /* Location hub hero */
 .loc-hero { position: relative; border-bottom: 3px solid var(--loc); }
-.loc-hero[style*="--hero-photo"] {
+.page-hero[style*="--hero-photo"] {
   background:
-    linear-gradient(180deg, rgba(10, 12, 14, 0.55), rgba(18, 22, 25, 0.9)),
-    var(--hero-photo) center / cover no-repeat;
-  padding-block: clamp(4rem, 12vw, 8rem) clamp(2.5rem, 6vw, 4rem);
+    linear-gradient(180deg, rgba(10, 12, 14, 0.5) 0%, rgba(10, 12, 14, 0.35) 40%, rgba(18, 22, 25, 0.92) 100%),
+    var(--hero-photo) var(--hero-pos, center) / cover no-repeat;
+  padding-block: clamp(5rem, 14vw, 9.5rem) clamp(2.5rem, 6vw, 4rem);
 }
-.loc-hero .eyebrow { color: #fff; }
-.loc-hero h1, .loc-hero .lead { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6); }
-.loc-hero .lead { color: #e2e7e4; }
+.loc-hero .eyebrow, .photo-hero .eyebrow { color: #fff; }
+.loc-hero h1, .loc-hero .lead,
+.photo-hero h1, .photo-hero .lead { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.7); }
+.loc-hero .lead, .photo-hero .lead { color: #e8ece9; }
 
 .facts {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: -1.75rem 0 0; position: relative; z-index: 2;

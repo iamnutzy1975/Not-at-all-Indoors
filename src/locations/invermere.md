@@ -1,4 +1,7 @@
 ---
+heroImage: /assets/heroes/invermere.jpg
+heroPos: "35% 15%"
+preloadImage: /assets/heroes/invermere.jpg
 location: invermere
 permalink: /invermere/
 title: Invermere Largemouth Bass Fishing

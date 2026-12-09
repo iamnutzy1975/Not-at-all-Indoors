@@ -1,4 +1,7 @@
 ---
+heroImage: /assets/heroes/about.jpg
+heroPos: "center 55%"
+preloadImage: /assets/heroes/about.jpg
 title: About Captain Gord Nuttall
 eyebrow: Your guide
 heading: Meet Captain Gord Nuttall
