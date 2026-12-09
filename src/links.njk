@@ -5,49 +5,69 @@ title: Links
 description: "Book a guided fishing trip, see open dates and read the latest fishing report from Captain Gord Nuttall in Edmonton, Nipigon and Invermere."
 bodyClass: page links-page
 noindex: true
+preloadImage: /assets/hero-catch.jpg
 ---
 {%- set latest = collections.reports[0] -%}
 {%- set phoneHref = site.phone | telHref -%}
 <div class="linkbio">
   <header class="linkbio-head">
+    <div class="linkbio-cover" aria-hidden="true"></div>
     <a class="linkbio-logo" href="/" aria-label="{{ site.name }}, home">{% include "partials/logo.njk" %}</a>
     <h1>{{ site.name }}</h1>
-    <p>Private fishing charters with Captain {{ site.guide }}<br>Edmonton · Nipigon · Invermere</p>
+    <p>Fishing charters with Captain {{ site.guide }}</p>
   </header>
 
-  <nav class="linkbio-links" aria-label="Links">
-    <a class="btn btn-gold btn-block" href="/book/">Book a trip</a>
-    <a class="btn btn-green btn-block" href="/availability/">See open dates</a>
+  <div class="linkbio-body">
+    <nav class="linkbio-cta" aria-label="Book">
+      <a class="btn btn-gold btn-block" href="/book/">Book a trip</a>
+      <a class="btn btn-ghost btn-block" href="/availability/">See open dates</a>
+    </nav>
+
     {%- if latest %}
-    <a class="linkbio-report" href="{{ latest.url }}">
-      {%- if latest.data.photos and latest.data.photos[0] %}
-      <img src="/assets/photos/thumbs/{{ latest.data.photos[0].file }}.webp" alt="" width="64" height="64" loading="lazy">
+    {%- set pic = latest.data.photos and latest.data.photos[0] %}
+    <a class="linkbio-report{% if not pic %} no-photo{% endif %}" href="{{ latest.url }}"{% if pic %} style="--report-photo: url('/assets/photos/{{ pic.file }}.webp')"{% endif %}>
+      <small>Latest fishing report · {{ latest.date | monthDay }}</small>
+      <strong>{{ latest.data.title }}</strong>
+      <span class="linkbio-more">Read the report →</span>
+    </a>
+    {%- endif %}
+
+    <section class="linkbio-season" aria-labelledby="season-h">
+      <h2 id="season-h">Where the boat is</h2>
+      <div class="linkbio-tiles">
+        {%- for loc in locations | sort(false, false, "season.start") %}
+        <a href="/{{ loc.id }}/" style="--loc: {{ loc.color }}">
+          <strong>{{ loc.name }}</strong>
+          <small>{{ loc.regionCode }}</small>
+          <span>{{ loc.season.start | seasonDateShort }} –<br>{{ loc.season.end | seasonDateShort }}</span>
+        </a>
+        {%- endfor %}
+      </div>
+    </section>
+
+    <nav class="linkbio-list" aria-label="More">
+      <a href="/trips/">Trips &amp; rates</a>
+      <a href="/reports/">Fishing reports</a>
+      <a href="/guides/">Fishing guides</a>
+    </nav>
+
+    <div class="linkbio-contact">
+      <a href="tel:{{ phoneHref }}" aria-label="Call">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+        <span>Call</span>
+      </a>
+      {%- if site.whatsapp %}
+      <a href="https://wa.me/{{ phoneHref | replace('+', '') }}" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.97-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.42l-.76-1.83c-.2-.48-.4-.41-.56-.42h-.47a.9.9 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.8 4.8 0 0 0 1.01 2.56 11 11 0 0 0 4.22 3.73c1.57.68 2.19.74 2.98.62.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.23-.17-.48-.29z"/></svg>
+        <span>WhatsApp</span>
+      </a>
       {%- endif %}
-      <span><small>Latest fishing report · {{ latest.date | monthDay }}</small> {{ latest.data.title }}</span>
-    </a>
-    {%- endif %}
-    <a class="btn btn-ghost btn-block" href="/trips/">Trips &amp; rates</a>
-    <a class="btn btn-ghost btn-block" href="/guides/">Fishing guides</a>
-    <a class="btn btn-ghost btn-block" href="/reports/">All fishing reports</a>
-  </nav>
+      <a href="mailto:{{ site.email }}" aria-label="Email">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.5l8 5 8-5V6zm16 2.86-7.47 4.67a1 1 0 0 1-1.06 0L4 8.86V18h16z"/></svg>
+        <span>Email</span>
+      </a>
+    </div>
 
-  <section class="linkbio-season" aria-label="Season">
-    <h2>Where the boat is</h2>
-    {%- for loc in locations | sort(false, false, "season.start") %}
-    <a href="/{{ loc.id }}/" style="--loc: {{ loc.color }}">
-      <strong>{{ loc.name }}, {{ loc.regionCode }}</strong>
-      <span>{{ loc.season.start | seasonDateShort }} – {{ loc.season.end | seasonDateShort }}</span>
-    </a>
-    {%- endfor %}
-  </section>
-
-  <div class="linkbio-contact">
-    <a class="btn btn-ghost btn-sm" href="tel:{{ phoneHref }}">Call</a>
-    {%- if site.whatsapp %}
-    <a class="btn btn-ghost btn-sm" href="https://wa.me/{{ phoneHref | replace('+', '') }}">WhatsApp</a>
-    {%- endif %}
-    <a class="btn btn-ghost btn-sm" href="mailto:{{ site.email }}">Email</a>
+    <p class="linkbio-foot"><a href="/">not-at-all-indoors.com</a></p>
   </div>
-
-  <p class="linkbio-foot"><a href="/">not-at-all-indoors.com</a></p>
 </div>
