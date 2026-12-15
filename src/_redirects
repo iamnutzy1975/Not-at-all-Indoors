@@ -53,3 +53,6 @@
 
 # Instagram bio link: short address that tags the visit as Instagram traffic
 /ig    /links/?utm_source=instagram&utm_medium=social&utm_campaign=bio    302
+
+# Superior Country Tourism rack card QR code: short address so the printed code stays simple to scan
+/sct   /nipigon/?utm_source=superior_country_tourism&utm_medium=print&utm_campaign=nipigon_2027&utm_content=rack_card   302
