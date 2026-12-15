@@ -52,8 +52,8 @@ faqs:
 
 My boat follows the open water across Canada, so each location gets its best window:
 
-* **Edmonton:** May 15 to June 15.
-* **Nipigon:** June 20 to August 20.
+* **Edmonton:** May 15 to June 9.
+* **Nipigon:** June 10 to August 20.
 * **Invermere:** August 25 to September 10.
 
 The fisheries themselves run longer than my visits, but these are the weeks I've chosen for the best fishing in each place. Live open dates are on the [availability page](/availability/).

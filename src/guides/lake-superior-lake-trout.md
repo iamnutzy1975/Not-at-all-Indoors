@@ -98,4 +98,4 @@ All three hold Lake Trout. **Lake Superior and Nipigon Bay** are where most of m
 
 ## Fishing it with me
 
-Lake Trout are the backbone of my [Nipigon](/nipigon/) [fishing charters](/trips/#fishing-charter) and [family trips](/trips/#family-adventure), from June 20 to August 20. See the [Lake Trout species page](/nipigon/lake-trout/) and [open Nipigon dates](/availability/?location=nipigon).
+Lake Trout are the backbone of my [Nipigon](/nipigon/) [fishing charters](/trips/#fishing-charter) and [family trips](/trips/#family-adventure), from June 10 to August 20. See the [Lake Trout species page](/nipigon/lake-trout/) and [open Nipigon dates](/availability/?location=nipigon).

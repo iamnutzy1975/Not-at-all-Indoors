@@ -15,7 +15,7 @@ keyFacts:
   - { label: "Key species", value: "Lake Trout, Brook Trout, Rainbow Trout, Chinook, Pike, Walleye, Smallmouth" }
   - { label: "Best months", value: "June to August, with late August great for trout" }
   - { label: "Summer surface water", value: "Often only about 10–15°C (50–59°F)" }
-  - { label: "From Thunder Bay", value: "About 1 hr 15 min east on Hwy 11/17" }
+  - { label: "From Thunder Bay", value: "About 1 hr east on Hwy 11/17" }
   - { label: "Marine forecast", value: "<a href=\"https://weather.gc.ca/marine/region_e.html?mapID=09\">Environment Canada, Lake Superior</a>" }
 faqs:
   - q: "What fish can you catch around Nipigon, Ontario?"
@@ -78,7 +78,7 @@ East of Nipigon, the village of **Rossport** looks out on a chain of rugged volc
 | **July** | Lake Trout on downriggers and jigs, Smallmouth in warm sheltered bays, Black Bay Walleye once the season opens |
 | **August** | Deep Lake Trout early in the month; cooling water and big trout moving shallower late in the month |
 
-I guide Nipigon from **June 20 to August 20**. For other areas, see [when to fish by species](/guides/when-to-fish-by-species/).
+I guide Nipigon from **June 10 to August 20**. For other areas, see [when to fish by species](/guides/when-to-fish-by-species/).
 
 ## Fishing an inland sea safely
 
@@ -93,7 +93,7 @@ That's why Superior trips are **weather-dependent**. I check the [Environment Ca
 
 ## Getting here
 
-Nipigon is about **1 hr 15 min east of Thunder Bay** on the Trans-Canada (Hwy 11/17), and Thunder Bay International (YQT) is the nearest major airport. From Sault Ste. Marie, allow 6.5 to 7 hours along the North Shore. Full travel notes are on the [Nipigon page](/nipigon/#travel). You'll need an [Ontario licence and Outdoors Card](/guides/fishing-licences-ontario-alberta-bc/).
+Nipigon is about **1 hr east of Thunder Bay** on the Trans-Canada (Hwy 11/17), and Thunder Bay International (YQT) is the nearest major airport. From Sault Ste. Marie, allow 6.5 to 7 hours along the North Shore. Full travel notes are on the [Nipigon page](/nipigon/#travel). You'll need an [Ontario licence and Outdoors Card](/guides/fishing-licences-ontario-alberta-bc/).
 
 ## Fishing it with me
 

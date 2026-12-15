@@ -16,7 +16,7 @@ keyFacts:
   - { label: "For kids", value: "Paddle to the Sea Park, 12 play stations to the marina" }
   - { label: "Day trips", value: "Ouimet Canyon, Kama cliffs, Rossport, Rainbow Falls" }
   - { label: "On the water", value: "<a href=\"/trips/#sunset-cruise\">Sunset Cruise</a> and <a href=\"/trips/#battle-island\">Battle Island Lighthouse Cruise</a>" }
-  - { label: "From Thunder Bay", value: "About 1 hr 15 min east on Hwy 11/17" }
+  - { label: "From Thunder Bay", value: "About 1 hr east on Hwy 11/17" }
 faqs:
   - q: "What is Nipigon, Ontario known for?"
     a: "Nipigon is known for the Nipigon River, which produced the world-record Brook Trout, for its spot on Lake Superior's North Shore, and for the cable-stayed Nipigon River Bridge on the Trans-Canada Highway. It is also the base for the Lake Superior National Marine Conservation Area."
@@ -98,8 +98,8 @@ Nipigon is one of Canada's great fishing towns, home of the **14.5 lb world-reco
 
 ## Planning your visit
 
-Nipigon is about **1 hr 15 min east of Thunder Bay** on the Trans-Canada. Summer is the season for everything above; Lake Superior stays cold, so pack layers even in July. Travel and lodging notes are on the [Nipigon page](/nipigon/).
+Nipigon is about **1 hr east of Thunder Bay** on the Trans-Canada. Summer is the season for everything above; Lake Superior stays cold, so pack layers even in July. Travel and lodging notes are on the [Nipigon page](/nipigon/).
 
 ## Exploring it with me
 
-I run the Sunset Cruise, the Battle Island Lighthouse Cruise and fishing trips from the Nipigon Marina between June 20 and August 20. See the [trips](/trips/) and [open Nipigon dates](/availability/?location=nipigon).
+I run the Sunset Cruise, the Battle Island Lighthouse Cruise and fishing trips from the Nipigon Marina between June 10 and August 20. See the [trips](/trips/) and [open Nipigon dates](/availability/?location=nipigon).

@@ -14,7 +14,7 @@ keyFacts:
   - { label: "Biggest", value: "Pigeon Lake, about 97 km² of water" }
   - { label: "Smallest", value: "Battle Lake, under 5 km², source of the Battle River" }
   - { label: "Species", value: "Walleye, Northern Pike, Yellow Perch, Lake Whitefish" }
-  - { label: "Season I guide", value: "May 15 to June 15" }
+  - { label: "Season I guide", value: "May 15 to June 9" }
   - { label: "Algae advisories", value: "<a href=\"https://www.albertahealthservices.ca/\">Alberta Health Services</a>" }
 faqs:
   - q: "What is the best fishing lake near Edmonton?"
@@ -47,7 +47,7 @@ Pigeon Lake is the largest of the four at about **97 km²**, and it is shallow f
 
 **What it's good for:** walleye on deeper structure with jigs and live presentations, and pike along the weed lines and drop-offs. It is a good choice on calm days when you want room to move and lots of water to search.
 
-**Worth knowing:** Pigeon's walleye were wiped out by the 1960s after the commercial fishery collapsed. Stocking in the 1990s brought them back, and in 2006 Pigeon was one of the first lakes in Alberta's walleye Special Harvest Licence pilot. Pigeon also has a history of **blue-green algae (cyanobacteria) blooms** in summer, and Alberta Health Services has issued advisories there in several years. My season ends in mid-June, before the usual bloom period, but always check.
+**Worth knowing:** Pigeon's walleye were wiped out by the 1960s after the commercial fishery collapsed. Stocking in the 1990s brought them back, and in 2006 Pigeon was one of the first lakes in Alberta's walleye Special Harvest Licence pilot. Pigeon also has a history of **blue-green algae (cyanobacteria) blooms** in summer, and Alberta Health Services has issued advisories there in several years. My season ends in early June, before the usual bloom period, but always check.
 
 ## Wabamun Lake: clear water and a comeback story
 
@@ -91,4 +91,4 @@ For blue-green algae, check the current advisory list from [Alberta Health Servi
 
 ## Fishing it with me
 
-From **May 15 to June 15** I fish all four lakes and pick the one that suits the day's wind and conditions. Your meeting point is the launch on that lake, confirmed 48 hours before your trip. See [Edmonton trips](/edmonton/), [trip options](/trips/), or [open Edmonton dates](/availability/?location=edmonton).
+From **May 15 to June 9** I fish all four lakes and pick the one that suits the day's wind and conditions. Your meeting point is the launch on that lake, confirmed 48 hours before your trip. See [Edmonton trips](/edmonton/), [trip options](/trips/), or [open Edmonton dates](/availability/?location=edmonton).
