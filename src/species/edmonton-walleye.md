@@ -9,7 +9,7 @@ heading: "Edmonton-area Walleye"
 title: "Walleye Fishing near Edmonton"
 description: "Guided Walleye fishing on Pigeon Lake, Wabamun Lake, Battle Lake and Lac Ste. Anne near Edmonton, Alberta."
 cardText: "2–6 lb fish on rocky points and humps, with the odd 8–10 lb trophy."
-best: "Spring, plus dawn and dusk"
+best: "Spring and fall, at dawn and dusk"
 trophy: "8–10 lb possible"
 ---
 **Walleye** are the bread and butter of Alberta fishing, and the lakes west of Edmonton produce some beauties.

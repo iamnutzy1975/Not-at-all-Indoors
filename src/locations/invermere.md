@@ -12,7 +12,7 @@ description: "Guided Largemouth Bass fishing near Invermere in BC's Columbia Val
 
 The Columbia Valley around Invermere brings a completely different kind of fishing to the season: warm, weedy bays, heavy cover and **Largemouth Bass** that crush topwater, all framed by the Rockies and the Purcells.
 
-The Invermere season runs at the end of summer, when the water is warm and the bass are active.
+**I&rsquo;m not guiding in Invermere in {{ schedule.year }}.** For late summer and early fall, join me on the lakes near [Edmonton](/edmonton/) from August 22 to September 22. The best bass fishing here is at the end of summer, when the water is warm and the bass are active.
 
 ## Good for everyone
 

@@ -14,7 +14,7 @@ keyFacts:
   - { label: "Biggest", value: "Pigeon Lake, about 97 km² of water" }
   - { label: "Smallest", value: "Battle Lake, under 5 km², source of the Battle River" }
   - { label: "Species", value: "Walleye, Northern Pike, Yellow Perch, Lake Whitefish" }
-  - { label: "Season I guide", value: "May 15 to June 9" }
+  - { label: "Season I guide", value: "May 15 to June 7 and August 22 to September 22" }
   - { label: "Algae advisories", value: "<a href=\"https://www.albertahealthservices.ca/\">Alberta Health Services</a>" }
 faqs:
   - q: "What is the best fishing lake near Edmonton?"
@@ -91,4 +91,4 @@ For blue-green algae, check the current advisory list from [Alberta Health Servi
 
 ## Fishing it with me
 
-From **May 15 to June 9** I fish all four lakes and pick the one that suits the day's wind and conditions. Your meeting point is the launch on that lake, confirmed 48 hours before your trip. See [Edmonton trips](/edmonton/), [trip options](/trips/), or [open Edmonton dates](/availability/?location=edmonton).
+From **May 15 to June 7** and again from **August 22 to September 22**, I fish all four lakes and pick the one that suits the day's wind and conditions. Your meeting point is the launch on that lake, confirmed 48 hours before your trip. See [Edmonton trips](/edmonton/), [trip options](/trips/), or [open Edmonton dates](/availability/?location=edmonton).

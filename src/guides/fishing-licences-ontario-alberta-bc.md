@@ -127,4 +127,4 @@ The Columbia Valley lakes around Invermere are **non-tidal** water, so you need 
 
 ## Fishing with me
 
-Every guest who fishes needs their own licence; I supply everything else, from rods to life jackets. See [what's included](/faq/), plan dates for [Nipigon](/availability/?location=nipigon), [Edmonton](/availability/?location=edmonton) or [Invermere](/availability/?location=invermere), and read [your first guided fishing trip](/guides/first-guided-fishing-trip/) for what to bring. Trip options are on [Trips & rates](/trips/).
+Every guest who fishes needs their own licence; I supply everything else, from rods to life jackets. See [what's included](/faq/), plan dates for [Nipigon](/availability/?location=nipigon) or [Edmonton](/availability/?location=edmonton), and read [your first guided fishing trip](/guides/first-guided-fishing-trip/) for what to bring. Trip options are on [Trips & rates](/trips/).

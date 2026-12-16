@@ -43,12 +43,12 @@ export async function onRequestGet(context) {
   }
 
   const year = booking.seasonYear;
-  const seasons = locations.map((l) => ({
+  const seasons = locations.flatMap((l) => (l.seasons || []).map((s) => ({
     id: l.id,
     timeZone: l.timeZone,
-    start: `${year}-${l.season.start}`,
-    end: `${year}-${l.season.end}`,
-  }));
+    start: `${year}-${s.start}`,
+    end: `${year}-${s.end}`,
+  })));
   const seasonStart = seasons.map((s) => s.start).sort()[0];
   const seasonEnd = seasons.map((s) => s.end).sort().slice(-1)[0];
 

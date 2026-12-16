@@ -3,7 +3,7 @@
     "id": "fishing-charter",
     "name": "Fishing Charter",
     "kind": "fishing",
-    "locations": ["edmonton", "nipigon", "invermere"],
+    "locations": ["edmonton", "nipigon"],
     "durations": ["half", "full"],
     "maxGuests": 3,
     "summary": "A private charter for up to 3 anglers, built around what's biting where we are that week. Beginners and experts welcome."
@@ -12,7 +12,7 @@
     "id": "family-adventure",
     "name": "Family Adventure",
     "kind": "fishing",
-    "locations": ["edmonton", "nipigon", "invermere"],
+    "locations": ["edmonton", "nipigon"],
     "durations": ["half", "full"],
     "maxGuests": 5,
     "summary": "Relaxed, kid-friendly fishing for up to 5 guests (3 casting at a time). Plentiful action, safety first, and a shore lunch on full days."

@@ -9,11 +9,11 @@ const toDate = (year, md) => new Date(`${year}-${md}T00:00:00Z`);
 module.exports = () => {
   const year = booking.seasonYear;
   const blocks = locations
-    .map((l) => {
-      const start = toDate(year, l.season.start);
-      const end = toDate(year, l.season.end);
-      return { ...l, start, end, days: Math.round((end - start) / DAY) + 1 };
-    })
+    .flatMap((l) => (l.seasons || []).map((season) => {
+      const start = toDate(year, season.start);
+      const end = toDate(year, season.end);
+      return { ...l, season, start, end, days: Math.round((end - start) / DAY) + 1 };
+    }))
     .sort((a, b) => a.start - b.start);
 
   blocks.forEach((b, i) => {

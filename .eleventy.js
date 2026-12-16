@@ -34,6 +34,16 @@ module.exports = function (eleventyConfig) {
     return `${MONTHS[m - 1]} ${d}`;
   });
 
+  // A location's seasons as text: "May 15 – June 7 and August 22 – September 22"
+  eleventyConfig.addFilter("seasonText", (loc, year, short) => {
+    const f = (md) => { const [m, d] = md.split("-").map(Number); return `${(short ? MONTHS : MONTHS_LONG)[m - 1]} ${d}`; };
+    if (!loc.seasons || !loc.seasons.length) return `Not guiding in ${year}`;
+    return loc.seasons.map((x) => `${f(x.start)} – ${f(x.end)}`).join(" and ");
+  });
+
+  // Locations with dates this season
+  eleventyConfig.addFilter("guiding", (list) => list.filter((l) => l.seasons && l.seasons.length));
+
   // Look up records by id
   eleventyConfig.addFilter("byId", (list, id) => list.find((x) => x.id === id));
   eleventyConfig.addFilter("whereIncludes", (list, key, value) => list.filter((x) => (x[key] || []).includes(value)));

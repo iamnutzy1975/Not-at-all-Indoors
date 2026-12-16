@@ -11,15 +11,19 @@ layout: layouts/base.njk
     <h1>{{ heading or title }}</h1>
     <p class="lead">{{ loc.tagline }}.</p>
     <div class="hero-actions">
+      {%- if loc.seasons.length %}
       <a class="btn btn-gold" href="/availability/?location={{ loc.id }}">See {{ loc.name }} dates</a>
       <a class="btn btn-ghost" href="#trips">Trips &amp; rates</a>
+      {%- else %}
+      <a class="btn btn-gold" href="/availability/">See where I&rsquo;m guiding in {{ schedule.year }}</a>
+      {%- endif %}
     </div>
   </div>
 </section>
 
 <div class="wrap">
   <dl class="facts" data-loc="{{ loc.id }}">
-    <div><dt>{{ schedule.year }} season</dt><dd>{{ loc.season.start | seasonDate }} – {{ loc.season.end | seasonDate }}</dd></div>
+    <div><dt>{{ schedule.year }} season</dt><dd>{{ loc | seasonText(schedule.year) }}</dd></div>
     <div><dt>Waters</dt><dd>{{ loc.waters | join(", ") }}</dd></div>
     <div><dt>Species</dt><dd>{% for s in locSpecies %}{{ s.data.name }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>
     <div><dt>Licence</dt><dd><a href="{{ loc.licence.url }}" rel="noopener">{{ loc.licence.name }}</a></dd></div>
@@ -34,13 +38,17 @@ layout: layouts/base.njk
     <aside class="glance">
       <h2>Plan your trip</h2>
       <dl>
-        <dt>Season</dt><dd>{{ loc.season.start | seasonDate }} – {{ loc.season.end | seasonDate }}, {{ schedule.year }}</dd>
+        <dt>Season</dt><dd>{{ loc | seasonText(schedule.year) }}{% if loc.seasons.length %}, {{ schedule.year }}{% endif %}</dd>
         <dt>Time slots</dt><dd>{% for sl in booking.slots %}{{ sl.label }} {{ sl.display }}{% if not loop.last %}<br>{% endif %}{% endfor %}</dd>
         <dt>Meeting point</dt><dd>{{ loc.meetingPoint }}</dd>
         <dt>Fly into</dt><dd>{{ loc.airport }}</dd>
         {% if loc.note %}<dt>Good to know</dt><dd>{{ loc.note }}</dd>{% endif %}
       </dl>
+      {%- if loc.seasons.length %}
       <a class="btn btn-gold btn-block" href="/availability/?location={{ loc.id }}">Check open dates</a>
+      {%- else %}
+      <a class="btn btn-gold btn-block" href="/availability/">See where I&rsquo;m guiding in {{ schedule.year }}</a>
+      {%- endif %}
     </aside>
   </div>
 </section>
@@ -61,6 +69,7 @@ layout: layouts/base.njk
   </div>
 </section>
 
+{%- if locTrips.length %}
 <section class="section" id="trips">
   <div class="wrap">
     <div class="section-head">
@@ -75,6 +84,7 @@ layout: layouts/base.njk
     {% include "partials/trip-cards.njk" %}
   </div>
 </section>
+{%- endif %}
 
 <section class="section section-alt">
   <div class="wrap">

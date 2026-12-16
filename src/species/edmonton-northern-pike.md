@@ -16,7 +16,7 @@ trophy: "40 in.+, 15–20 lb"
 
 ## Why spring is special
 
-Our Edmonton season lines up with the best of it: in spring and early summer, post-spawn pike sit in the shallows and are extremely aggressive.
+Our Edmonton seasons line up with the best of it: in spring, post-spawn pike sit in the shallows and are extremely aggressive, and from late August into September they feed hard on the weed edges before winter.
 
 ## Where and how
 

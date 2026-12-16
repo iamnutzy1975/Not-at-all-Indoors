@@ -5,8 +5,8 @@ preloadImage: /assets/heroes/about.jpg
 title: About Captain Gord Nuttall
 eyebrow: Your guide
 heading: Meet Captain Gord Nuttall
-lead: "Owner, operator and the hardest-working guide you'll fish with. One boat, three locations, and one simple rule: I'm not a lazy guide."
-description: "Captain Gord Nuttall guides private fishing charters and boat tours in Nipigon, Edmonton and Invermere aboard OFFline, an 18 ft Lund Tyee with a 175 HP Mercury Verado."
+lead: "Owner, operator and the hardest-working guide you'll fish with. One boat, two provinces, and one simple rule: I'm not a lazy guide."
+description: "Captain Gord Nuttall guides private fishing charters and boat tours in Nipigon and Edmonton aboard OFFline, an 18 ft Lund Tyee with a 175 HP Mercury Verado."
 ---
 My obsession with the water began decades ago, built on a lifetime of exploring, mapping and studying rugged wilderness, deep channels and hidden river transitions. Whether I'm scouting the fast water near the old Virgin Falls site with my dad or putting a guest on their next personal best, I work tenaciously on every trip so you have a safe, comfortable and truly unforgettable day.
 

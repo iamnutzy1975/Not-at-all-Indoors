@@ -44,17 +44,21 @@
   }
   var STATUS_LABEL = { open: "Open", booked: "Booked", unknown: "Ask", past: "Past" };
 
+  // One entry per season: { id, start, end } in "MM-DD"
+  var SEASONS = [];
+  DATA.locations.forEach(function (l) { (l.seasons || []).forEach(function (s) { SEASONS.push({ id: l.id, start: s.start, end: s.end }); }); });
+
   function seasonRange() {
     var y = DATA.booking.seasonYear;
-    var starts = DATA.locations.map(function (l) { return y + "-" + l.season.start; }).sort();
-    var ends = DATA.locations.map(function (l) { return y + "-" + l.season.end; }).sort();
+    var starts = SEASONS.map(function (s) { return y + "-" + s.start; }).sort();
+    var ends = SEASONS.map(function (s) { return y + "-" + s.end; }).sort();
     return { from: starts[0], to: ends[ends.length - 1] };
   }
 
   function fallbackDays() {
     var r = seasonRange(), y = DATA.booking.seasonYear, today = todayIso(), days = [];
     for (var d = r.from; d <= r.to; d = addDays(d, 1)) {
-      var loc = DATA.locations.find(function (l) { return d >= y + "-" + l.season.start && d <= y + "-" + l.season.end; });
+      var loc = SEASONS.find(function (s) { return d >= y + "-" + s.start && d <= y + "-" + s.end; });
       var slots = {};
       if (loc) SLOTS.forEach(function (s) { slots[s.id] = d <= today ? "past" : "unknown"; });
       days.push({ date: d, location: loc ? loc.id : null, slots: slots });

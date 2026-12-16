@@ -21,11 +21,15 @@ layout: layouts/base.njk
     <dl>
       <dt>Species</dt><dd>{{ name }} <em>({{ scientific }})</em></dd>
       <dt>Where</dt><dd>{{ loc.name }}, {{ loc.region }}</dd>
-      <dt>Season</dt><dd>{{ loc.season.start | seasonDate }} – {{ loc.season.end | seasonDate }}</dd>
+      <dt>Season</dt><dd>{{ loc | seasonText(schedule.year) }}</dd>
       {% if best %}<dt>Best bet</dt><dd>{{ best }}</dd>{% endif %}
       {% if trophy %}<dt>Trophy class</dt><dd>{{ trophy }}</dd>{% endif %}
     </dl>
+    {%- if loc.seasons.length %}
     <a class="btn btn-gold btn-block" href="/availability/?location={{ loc.id }}">See {{ loc.name }} dates</a>
+    {%- else %}
+    <a class="btn btn-gold btn-block" href="/availability/">See where I&rsquo;m guiding in {{ schedule.year }}</a>
+    {%- endif %}
     {%- set myGuides = collections.guides | guidesFor(location, slug) %}
     {%- if myGuides.length %}
     <h3>In-depth guide{% if myGuides.length > 1 %}s{% endif %}</h3>

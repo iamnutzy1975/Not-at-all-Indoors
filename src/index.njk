@@ -2,13 +2,13 @@
 layout: layouts/base.njk
 bodyClass: home
 preloadImage: /assets/hero-cliffs.jpg
-description: "Private guided fishing and boat tours with Captain Gord Nuttall: Walleye and Pike near Edmonton, trophy trout on Lake Superior at Nipigon, and Largemouth Bass in Invermere, BC."
+description: "Private guided fishing and boat tours with Captain Gord Nuttall: trophy trout on Lake Superior at Nipigon, and Walleye and Pike near Edmonton in spring and fall."
 ---
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">One guide · One boat · Three locations</p>
+    <p class="eyebrow">One guide · One boat · Nipigon &amp; Edmonton</p>
     <h1>Fish where the <em>season</em> is best</h1>
-    <p class="lead">Private charters with Captain {{ site.guide }}, following the open-water season across Canada: Edmonton in spring, Nipigon and Lake Superior in summer, and Invermere at the end of summer.</p>
+    <p class="lead">Private charters with Captain {{ site.guide }}, following the open-water season across Canada: Edmonton in spring, Nipigon and Lake Superior in summer, and back to Edmonton for late summer and fall.</p>
     <div class="hero-actions">
       <a class="btn btn-gold" href="/availability/">See availability</a>
       <a class="btn btn-ghost" href="/trips/">Trips &amp; rates</a>
@@ -31,19 +31,19 @@ description: "Private guided fishing and boat tours with Captain Gord Nuttall: W
     <div class="section-head">
       <div>
         <p class="eyebrow">Choose your water</p>
-        <h2>Three locations, one at a time</h2>
+        <h2>Two locations, one at a time</h2>
         <p>I guide from one boat, so I'm in one place at a time. Each location has its own season, species and trips.</p>
       </div>
     </div>
     <div class="card-grid card-grid-3">
-      {%- for b in schedule.blocks %}
+      {%- for b in locations | guiding %}
       {%- set locSpecies = collections.species | whereLocation(b.id) %}
       <a class="card loc-card" href="/{{ b.id }}/" data-loc="{{ b.id }}">
         <p class="card-kicker"><span class="loc-dot" aria-hidden="true"></span>{{ b.region }}</p>
         <h3>{{ b.name }}</h3>
         <p>{{ b.tagline }}.</p>
         <ul class="tag-list">{% for s in locSpecies %}<li>{{ s.data.name }}</li>{% endfor %}</ul>
-        <p class="card-meta">{{ b.season.start | seasonDate }} – {{ b.season.end | seasonDate }}</p>
+        <p class="card-meta">{{ b | seasonText(schedule.year) }}</p>
       </a>
       {%- endfor %}
     </div>

@@ -76,4 +76,4 @@ Rules change, and some lakes in the region have been closed outright after illeg
 
 ## Fishing it with me
 
-I guide the Columbia Valley from **August 25 to September 10**, when the water is warm and the bass are in the weeds. It's a great trip for families and first-timers as well as anglers who just want to throw frogs. See [Invermere](/invermere/), [Columbia Valley largemouth](/invermere/largemouth-bass/), [trip options](/trips/), or [open Invermere dates](/availability/?location=invermere).
+I&rsquo;m not guiding in the Columbia Valley in 2027. The best bass fishing here runs from late August into early September, when the water is warm and the bass are in the weeds, and it&rsquo;s a great trip for families and first-timers as well as anglers who just want to throw frogs. For late summer and early fall with me, see [Edmonton](/edmonton/) (August 22 to September 22), [trip options](/trips/), or [open dates](/availability/).

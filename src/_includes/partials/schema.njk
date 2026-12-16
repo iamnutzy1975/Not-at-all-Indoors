@@ -73,9 +73,9 @@
           "url": {{ ("/book/?location=" + l.id + "&trip=" + t.id) | absoluteUrl(base) | dump | safe }},
           "priceCurrency": {{ booking.currency | dump | safe }},
           "price": {{ booking.hourlyRate * booking.minimumHours }},
-          "priceSpecification": { "@type": "UnitPriceSpecification", "price": {{ booking.hourlyRate }}, "priceCurrency": {{ booking.currency | dump | safe }}, "unitText": "per hour, first guest, 4-hour minimum; +$100 per extra guest" },
-          "availabilityStarts": {{ (schedule.year + "-" + l.season.start) | dump | safe }},
-          "availabilityEnds": {{ (schedule.year + "-" + l.season.end) | dump | safe }}
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": {{ booking.hourlyRate }}, "priceCurrency": {{ booking.currency | dump | safe }}, "unitText": "per hour, first guest, 4-hour minimum; +$100 per extra guest" }{% if l.seasons.length %},
+          "availabilityStarts": {{ (schedule.year + "-" + l.seasons[0].start) | dump | safe }},
+          "availabilityEnds": {{ (schedule.year + "-" + (l.seasons | last).end) | dump | safe }}{% endif %}
         }{% if not loop.last %},{% endif %}
         {%- endfor %}
       ]

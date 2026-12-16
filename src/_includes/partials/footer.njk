@@ -12,7 +12,7 @@
       <h2 class="footer-heading">Locations</h2>
       <ul class="footer-links">
         {%- for l in locations %}
-        <li data-loc="{{ l.id }}"><a href="/{{ l.id }}/"><span class="loc-dot" aria-hidden="true"></span>{{ l.name }}, {{ l.regionCode }}</a> <small>{{ l.season.start | seasonDate }} – {{ l.season.end | seasonDate }}</small></li>
+        <li data-loc="{{ l.id }}"><a href="/{{ l.id }}/"><span class="loc-dot" aria-hidden="true"></span>{{ l.name }}, {{ l.regionCode }}</a> <small>{{ l | seasonText(schedule.year) }}</small></li>
         {%- endfor %}
       </ul>
     </div>

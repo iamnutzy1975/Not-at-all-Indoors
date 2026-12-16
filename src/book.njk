@@ -3,7 +3,7 @@ title: Book a Trip
 eyebrow: Book
 heading: Request your trip
 lead: Choose a location, trip, date and time slot. Your request comes straight to me; I'll confirm personally within a day and send deposit details.
-description: "Request a guided fishing trip or cruise with Captain Gord Nuttall in Edmonton, Nipigon or Invermere. $100/hr for one angler, 4-hour minimum, $100 per extra guest."
+description: "Request a guided fishing trip or cruise with Captain Gord Nuttall in Nipigon or Edmonton. $100/hr for one angler, 4-hour minimum, $100 per extra guest."
 wide: true
 hideCta: true
 ---
@@ -13,11 +13,11 @@ hideCta: true
 
     <fieldset class="loc-choice">
       <legend>Location</legend>
-      {%- for l in locations %}
+      {%- for l in locations | guiding %}
       <label data-loc="{{ l.id }}">
         <input type="radio" name="location" value="{{ l.id }}"{% if loop.first %} checked{% endif %}>
         <span><span class="loc-dot" aria-hidden="true"></span><strong>{{ l.name }}, {{ l.regionCode }}</strong>
-        <small>{{ l.season.start | seasonDate }} – {{ l.season.end | seasonDate }}</small></span>
+        <small>{{ l | seasonText(schedule.year, true) }}</small></span>
       </label>
       {%- endfor %}
     </fieldset>

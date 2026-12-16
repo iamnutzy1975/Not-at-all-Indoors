@@ -12,7 +12,7 @@ photo: nipigon-fishing-boat-sunset-lake-2520
 date: 2026-12-08
 keywords: ["best time to fish Lake Superior", "best time to catch walleye Alberta", "when to fish Nipigon River brook trout", "best time of day to fish for pike", "Invermere bass fishing season"]
 keyFacts:
-  - { label: "Edmonton", value: "Mid-May to mid-June: Walleye and post-spawn Pike" }
+  - { label: "Edmonton", value: "Mid-May to early June, then late August to late September: Walleye and Pike" }
   - { label: "Nipigon", value: "Late June to late August: trout, salmon, pike, walleye, bass" }
   - { label: "Invermere", value: "Late August to early September: Largemouth Bass" }
   - { label: "Best hours", value: "Dawn and dusk for Walleye, Pike and Bass" }
@@ -31,7 +31,7 @@ faqs:
 ---
 ## The short answer
 
-**Edmonton** is a spring fishery: Walleye and post-spawn Pike from mid-May to mid-June. **Nipigon and Lake Superior** shine from late June through August: Brook Trout early and late, Lake Trout all summer, plus Chinook Salmon, Rainbow Trout, Smallmouth Bass, Walleye and Pike. **Invermere** is late-summer Largemouth Bass. Within a day, **dawn and dusk** beat midday for Walleye, Pike and Bass; deep **Lake Trout bite all day**.
+**Edmonton** fishes best in spring and again in fall: post-spawn Walleye and Pike from mid-May to early June, then the fall feed from late August through September. **Nipigon and Lake Superior** shine from late June through August: Brook Trout early and late, Lake Trout all summer, plus Chinook Salmon, Rainbow Trout, Smallmouth Bass, Walleye and Pike. **Invermere** is late-summer Largemouth Bass. Within a day, **dawn and dusk** beat midday for Walleye, Pike and Bass; deep **Lake Trout bite all day**.
 
 ## Best time to fish, by species and location
 
@@ -52,9 +52,9 @@ faqs:
 
 My boat follows the open water across Canada, so each location gets its best window:
 
-* **Edmonton:** May 15 to June 9.
+* **Edmonton (spring):** May 15 to June 7.
 * **Nipigon:** June 10 to August 20.
-* **Invermere:** August 25 to September 10.
+* **Edmonton (late summer and fall):** August 22 to September 22.
 
 The fisheries themselves run longer than my visits, but these are the weeks I've chosen for the best fishing in each place. Live open dates are on the [availability page](/availability/).
 
@@ -76,9 +76,9 @@ Superior's surface warms, so **Lake Trout** slide deeper and we troll with downr
 
 Cooler nights bring Brook Trout back up, and big Coasters start staging near the river ahead of the fall spawn. Lake Trout fishing stays good; [my August report](/reports/2026-08-09-sightseeing-first/) still had a laker on a spinner in warmer water. Walleye and pike keep biting at dawn and dusk.
 
-### Late August to early September: Invermere
+### Late August to late September: back to Edmonton
 
-The Columbia Valley lakes are at their warmest and **Largemouth Bass** are active in weeds, pads and around docks. Calm mornings and evenings are best for topwater; through the middle of the day we pitch soft plastics into heavy cover.
+As the lakes west of Edmonton cool, **Walleye** and **Northern Pike** feed hard to fatten up for winter. Walleye move back onto points, humps and weed edges, especially at dawn and dusk, and big pike cruise the outside edges of fading weed beds. Crisp mornings, fewer boats and some of the heaviest fish of the year.
 
 ## What time of day is best?
 
@@ -93,4 +93,4 @@ Ontario, Alberta and BC set open seasons, limits and sanctuaries by zone and by 
 
 ## Fishing it with me
 
-Choose the species, then the place: [Nipigon](/nipigon/), [Edmonton](/edmonton/) or [Invermere](/invermere/). The [Trophy Brook Trout Hunt](/trips/#brook-trout-hunt) is built around Nipigon's best trout weeks, and every [trip](/trips/) is planned around what's biting that week. See open dates for [Nipigon](/availability/?location=nipigon), [Edmonton](/availability/?location=edmonton) or [Invermere](/availability/?location=invermere).
+Choose the species, then the place: [Nipigon](/nipigon/) or [Edmonton](/edmonton/). The [Trophy Brook Trout Hunt](/trips/#brook-trout-hunt) is built around Nipigon's best trout weeks, and every [trip](/trips/) is planned around what's biting that week. See open dates for [Nipigon](/availability/?location=nipigon) or [Edmonton](/availability/?location=edmonton).

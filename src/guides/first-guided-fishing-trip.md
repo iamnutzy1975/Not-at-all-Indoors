@@ -55,8 +55,8 @@ The basics are the same everywhere: your licence, sun protection, layers, rain g
 | Where and when | Water and weather | What to add |
 |---|---|---|
 | **Nipigon and Lake Superior**, late June to August | Cold water all summer (my July reports logged 10–12°C / 50–54°F). Fog, wind and quick showers. | Fleece or light puffy jacket, toque, waterproof jacket and pants, closed shoes. Warm layers even on a hot day. |
-| **Edmonton-area lakes**, mid-May to mid-June | Spring mornings can be cold, with fast-changing prairie weather. | Warm layers and gloves for early starts, rain gear, a hat for the afternoon sun. |
-| **Invermere**, late August to early September | Warm, sunny days; cool mornings in the mountains. | Light layers you can peel off, a sun hoodie, rain shell just in case. |
+| **Edmonton-area lakes**, mid-May to early June | Spring mornings can be cold, with fast-changing prairie weather. | Warm layers and gloves for early starts, rain gear, a hat for the afternoon sun. |
+| **Edmonton-area lakes**, late August to late September | Warm afternoons, crisp mornings and the odd early frost. | Layers you can peel off, a warm hat and gloves for dawn, rain gear. |
 
 Also handy everywhere: a water bottle, a small dry bag for your phone and keys, and any medication you need. Footwear should have soft, non-marking soles and be fine to get wet.
 
@@ -105,4 +105,4 @@ Tipping is a common custom in Canada for guided services, and **15 to 20 percent
 
 ## Booking your first trip
 
-Pick your location: [Nipigon](/nipigon/), [Edmonton](/edmonton/) or [Invermere](/invermere/). Compare trips on [Trips & rates](/trips/), check open dates on the availability page for [Nipigon](/availability/?location=nipigon), [Edmonton](/availability/?location=edmonton) or [Invermere](/availability/?location=invermere), and read the [FAQ](/faq/) for deposits and meeting points.
+Pick your location: [Nipigon](/nipigon/) or [Edmonton](/edmonton/). Compare trips on [Trips & rates](/trips/), check open dates on the availability page for [Nipigon](/availability/?location=nipigon) or [Edmonton](/availability/?location=edmonton), and read the [FAQ](/faq/) for deposits and meeting points.

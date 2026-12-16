@@ -5,7 +5,8 @@
       <p>One guide, one boat and a short season in each location. Check open dates, pick your time, and send a request.</p>
     </div>
     <div class="cta-actions">
-      <a class="btn btn-gold" href="/availability/{% if location %}?location={{ location }}{% endif %}">See availability</a>
+      {%- set ctaLoc = locations | byId(location) if location else null %}
+      <a class="btn btn-gold" href="/availability/{% if ctaLoc and ctaLoc.seasons.length %}?location={{ location }}{% endif %}">See availability</a>
       <a class="btn btn-ghost" href="tel:{{ site.phone | telHref }}">Call {{ site.phone }}</a>
     </div>
   </div>

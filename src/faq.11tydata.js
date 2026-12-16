@@ -14,9 +14,7 @@ module.exports = {
       const price = (h, g) => b.hourlyRate * Math.max(h, b.minimumHours) + b.extraGuest * (g - 1);
       const byId = (id) => locations.find((l) => l.id === id);
       const trip = (id) => trips.find((t) => t.id === id);
-      const seasonLines = locations
-        .slice()
-        .sort((x, y) => x.season.start.localeCompare(y.season.start))
+      const seasonLines = schedule.blocks
         .map((l) => `<a href="/${l.id}/">${l.name}, ${l.region}</a>: ${md(l.season.start)} to ${md(l.season.end)}`);
 
       return [

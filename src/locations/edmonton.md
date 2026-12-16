@@ -12,7 +12,7 @@ description: "Guided Walleye and Northern Pike fishing near Edmonton, Alberta on
 
 The lakes west of Edmonton consistently produce trophy **Walleye** and **Northern Pike**: **Pigeon Lake, Wabamun Lake, Battle Lake and Lac Ste. Anne**. Each lake has its own personality, and having four to choose from means we can always find fish, whatever the weather.
 
-The season here is spring, right when post-spawn pike are up shallow and aggressive and walleye are feeding hard.
+I fish here twice a year. In spring, post-spawn pike are up shallow and aggressive and walleye are feeding hard. From late August into September, cooling water puts both species on a heavy fall feed.
 
 ## Coaching, not just driving
 

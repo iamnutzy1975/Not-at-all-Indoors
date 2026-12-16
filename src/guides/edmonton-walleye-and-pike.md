@@ -90,4 +90,4 @@ Post-spawn fish are worth handling gently. Keep them in the water while you unho
 
 ## Fishing it with me
 
-I guide the lakes west of Edmonton from **May 15 to June 9**, choosing the lake each day by wind and conditions. The [lake guide](/guides/lakes-near-edmonton-fishing/) explains how Pigeon, Wabamun, Battle and Lac Ste. Anne differ. Read more about [Edmonton](/edmonton/), [Edmonton-area walleye](/edmonton/walleye/) and [northern pike](/edmonton/northern-pike/), compare [trips](/trips/#fishing-charter), or see [open Edmonton dates](/availability/?location=edmonton).
+I guide the lakes west of Edmonton from **May 15 to June 7** and again from **August 22 to September 22**, choosing the lake each day by wind and conditions. The [lake guide](/guides/lakes-near-edmonton-fishing/) explains how Pigeon, Wabamun, Battle and Lac Ste. Anne differ. Read more about [Edmonton](/edmonton/), [Edmonton-area walleye](/edmonton/walleye/) and [northern pike](/edmonton/northern-pike/), compare [trips](/trips/#fishing-charter), or see [open Edmonton dates](/availability/?location=edmonton).

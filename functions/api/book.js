@@ -53,7 +53,7 @@ export async function onRequestPost({ request, env }) {
 
   const date = str(body.date);
   const year = booking.seasonYear;
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < `${year}-${loc.season.start}` || date > `${year}-${loc.season.end}`) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !(loc.seasons || []).some((s) => date >= `${year}-${s.start}` && date <= `${year}-${s.end}`)) {
     return err(`Please pick a date in the ${loc.name} season.`);
   }
 

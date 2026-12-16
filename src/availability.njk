@@ -6,7 +6,7 @@ title: Availability
 eyebrow: Availability
 heading: Open dates
 lead: One boat, one location at a time. Pick a location, choose a day, then pick a time slot to send a request.
-description: "Live availability for guided fishing trips and cruises in Edmonton, Nipigon and Invermere with Captain Gord Nuttall. Three 4-hour slots a day: 7–11 am, 12–4 pm and 5–9 pm."
+description: "Live availability for guided fishing trips and cruises in Nipigon and Edmonton with Captain Gord Nuttall. Three 4-hour slots a day: 7–11 am, 12–4 pm and 5–9 pm."
 wide: true
 hideCta: true
 ---
@@ -16,7 +16,7 @@ hideCta: true
   <div class="avail-bar">
     <div class="loc-filter" role="group" aria-label="Show location">
       <button type="button" data-filter="all" aria-pressed="true">All</button>
-      {%- for l in locations %}
+      {%- for l in locations | guiding %}
       <button type="button" data-filter="{{ l.id }}" data-loc="{{ l.id }}" aria-pressed="false"><span class="loc-dot" aria-hidden="true"></span>{{ l.name }}</button>
       {%- endfor %}
     </div>

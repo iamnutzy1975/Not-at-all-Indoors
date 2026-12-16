@@ -2,7 +2,7 @@
 layout: layouts/bare.njk
 permalink: /links/
 title: Links
-description: "Book a guided fishing trip, see open dates and read the latest fishing report from Captain Gord Nuttall in Edmonton, Nipigon and Invermere."
+description: "Book a guided fishing trip, see open dates and read the latest fishing report from Captain Gord Nuttall in Nipigon and Edmonton."
 bodyClass: page links-page
 noindex: true
 preloadImage: /assets/hero-catch.jpg
@@ -35,7 +35,7 @@ preloadImage: /assets/hero-catch.jpg
     <section class="linkbio-season" aria-labelledby="season-h">
       <h2 id="season-h">Where the boat is</h2>
       <div class="linkbio-tiles">
-        {%- for loc in locations | sort(false, false, "season.start") %}
+        {%- for loc in schedule.blocks %}
         <a href="/{{ loc.id }}/" style="--loc: {{ loc.color }}">
           <strong>{{ loc.name }}</strong>
           <small>{{ loc.regionCode }}</small>

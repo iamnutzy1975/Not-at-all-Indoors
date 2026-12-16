@@ -41,7 +41,7 @@ Private guided fishing charters and boat tours with Captain {{ site.guide | safe
 {%- endfor %}
 
 ## Species by location
-{%- for l in schedule.blocks %}
+{%- for l in locations | guiding %}
 ### {{ l.name | safe }}
 {%- for s in collections.species | whereLocation(l.id) %}
 - [{{ s.data.name | safe }}]({{ s.url | absoluteUrl(site.url) | safe }}) ({{ s.data.scientific | safe }}): best {{ s.data.best | safe }}.{% if s.data.trophy %} Trophy class: {{ s.data.trophy | safe }}.{% endif %} {{ s.data.description | safe }}
